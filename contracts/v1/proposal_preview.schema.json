@@ -1,0 +1,189 @@
+{
+  "$id": "https://locus.local/contracts/v1/proposal_preview.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "affected_derived_ids": {
+      "default": [],
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "title": "Affected Derived Ids",
+      "type": "array"
+    },
+    "assertion_origin": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Assertion Origin"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "destination": {
+      "title": "Destination",
+      "type": "string"
+    },
+    "evidence_ids": {
+      "default": [],
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "expires_at": {
+      "format": "date-time",
+      "title": "Expires At",
+      "type": "string"
+    },
+    "grantee_principal_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Grantee Principal Id",
+      "type": "string"
+    },
+    "known_external_copies": {
+      "default": [],
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "title": "Known External Copies",
+      "type": "array"
+    },
+    "observed_correction_epoch": {
+      "title": "Observed Correction Epoch",
+      "type": "integer"
+    },
+    "observed_deletion_epoch": {
+      "title": "Observed Deletion Epoch",
+      "type": "integer"
+    },
+    "policy_decision_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Policy Decision Id",
+      "type": "string"
+    },
+    "policy_revision": {
+      "title": "Policy Revision",
+      "type": "integer"
+    },
+    "possible_external_copies": {
+      "default": [],
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "title": "Possible External Copies",
+      "type": "array"
+    },
+    "prior_delivery_attempt_ids": {
+      "default": [],
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "title": "Prior Delivery Attempt Ids",
+      "type": "array"
+    },
+    "proposal_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Proposal Hash",
+      "type": "string"
+    },
+    "proposal_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Proposal Id",
+      "type": "string"
+    },
+    "proposal_kind": {
+      "enum": [
+        "save",
+        "correction",
+        "deletion",
+        "accept_outcome"
+      ],
+      "title": "Proposal Kind",
+      "type": "string"
+    },
+    "proposal_version": {
+      "const": "v1",
+      "default": "v1",
+      "title": "Proposal Version",
+      "type": "string"
+    },
+    "proposed_value": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Proposed Value"
+    },
+    "proposing_client_id": {
+      "title": "Proposing Client Id",
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "pending",
+        "committed",
+        "expired",
+        "superseded",
+        "rejected"
+      ],
+      "title": "State",
+      "type": "string"
+    },
+    "target_ids": {
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "title": "Target Ids",
+      "type": "array"
+    },
+    "visible_effect": {
+      "title": "Visible Effect",
+      "type": "string"
+    },
+    "visible_target": {
+      "title": "Visible Target",
+      "type": "string"
+    }
+  },
+  "required": [
+    "proposal_id",
+    "proposal_kind",
+    "created_at",
+    "expires_at",
+    "proposing_client_id",
+    "grantee_principal_id",
+    "target_ids",
+    "visible_target",
+    "visible_effect",
+    "policy_decision_id",
+    "policy_revision",
+    "observed_correction_epoch",
+    "observed_deletion_epoch",
+    "destination",
+    "proposal_hash",
+    "state"
+  ],
+  "title": "ProposalPreview",
+  "type": "object"
+}

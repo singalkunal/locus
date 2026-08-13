@@ -1,0 +1,591 @@
+{
+  "checks": [
+    {
+      "detail": "excluded source rejected before request construction or content-byte admission",
+      "name": "exclusion_before_bytes",
+      "passed": true
+    },
+    {
+      "detail": "replay returns the same observation without another write",
+      "name": "idempotent_admission",
+      "passed": true
+    },
+    {
+      "detail": "all five clients reject reserved claims and derive distinct principals with governed scopes",
+      "name": "transport_identity_and_spoof_rejection",
+      "passed": true
+    },
+    {
+      "detail": "current context is referent-grounded and capped at 4,000/2,000 tokens",
+      "name": "current_context_budget_and_provenance",
+      "passed": true
+    },
+    {
+      "detail": "save/correction/deletion/accept-outcome previews are immutable typed objects",
+      "name": "typed_proposal_previews",
+      "passed": true
+    },
+    {
+      "detail": "only confirmation principal plus exact grant emits typed OutcomeAccepted",
+      "name": "confirmation_principal_outcome",
+      "passed": true
+    },
+    {
+      "detail": "repeated agent recall changes neither maturation/truth nor activation reasons",
+      "name": "agent_reads_never_self_promote",
+      "passed": true
+    },
+    {
+      "detail": "recall and exact inspection retain provenance while governance caps caller preferences",
+      "name": "recall_and_inspect_bounded_provenance",
+      "passed": true
+    },
+    {
+      "detail": "a tight governed budget deterministically omits whole items rather than overrunning",
+      "name": "deterministic_budget_truncation",
+      "passed": true
+    },
+    {
+      "detail": "ContextReceipt hashes the exact final ContextBundle",
+      "name": "context_bundle_hash",
+      "passed": true
+    },
+    {
+      "detail": "pre-byte attempts become acknowledged success or remain conservative indeterminate",
+      "name": "delivery_success_and_indeterminate",
+      "passed": true
+    },
+    {
+      "detail": "policy/epoch change, expiry, and revocation stale commits; fresh grants bind exact effects",
+      "name": "grant_binding_and_stale_commit",
+      "passed": true
+    },
+    {
+      "detail": "attempt is recorded first; changed policy/correction/deletion epochs prevent bytes",
+      "name": "delivery_epoch_change_not_sent",
+      "passed": true
+    },
+    {
+      "detail": "default is denied; enabled governance requires exact metadata/accounting and data plane has no egress API",
+      "name": "governance_only_hosted_egress",
+      "passed": true
+    },
+    {
+      "detail": "dry-run rebuild applies correction epoch, excludes deletion epoch, and publishes nothing",
+      "name": "dry_run_rebuild_epochs",
+      "passed": true
+    },
+    {
+      "detail": "Phase 1 health exposes local in-memory and network-denied backend boundaries",
+      "name": "health_local_network_denied",
+      "passed": true
+    },
+    {
+      "detail": "maturation transitions, ephemeral activation, and DerivedGeneration remain orthogonal",
+      "name": "maturation_activation_generation_separate",
+      "passed": true
+    },
+    {
+      "detail": "two runs match after documented clock-field normalization",
+      "name": "normalized_replay_byte_identical",
+      "passed": true
+    }
+  ],
+  "context_bundle_hash": "sha256:d826f22a948b0a630d971d3fec6d4070a2a0b6dbb3c5d57e227fd5c3f6ee55c8",
+  "contract_version": "v1",
+  "normalized_result": {
+    "accepted_outcome": {
+      "acceptance_id": "locus:acceptance:0016",
+      "accepted_at": "2026-08-13T00:00:21Z",
+      "actor": "confirmation_principal",
+      "actor_principal_id": "locus:principal:locus-confirmation",
+      "evidence_refs": [
+        "locus:evidence:synthetic-001"
+      ],
+      "idempotency_key": "fixture-outcome-accepted-001",
+      "target_id": "locus:candidate:synthetic-001"
+    },
+    "activation": {
+      "band": "hot",
+      "memory_id": "locus:memory:accepted-001",
+      "query_or_session_id": "locus:query:activation-001",
+      "ranking_adjustment": 0,
+      "reason_codes": [
+        "query_match",
+        "outcome_accepted"
+      ]
+    },
+    "admission": {
+      "admission_id": "locus:admission:synthetic-001",
+      "content_hash": "sha256:223de8af144a8142e4707f1130c9c8653a2dc9ecb6aa1019179eb399dc6574b4",
+      "idempotency_key": "fixture-admit-001",
+      "journal_seq": 1,
+      "observation_id": "locus:observation:synthetic-001",
+      "outcome": "admitted"
+    },
+    "context_receipt": {
+      "bundle_id": "locus:bundle:0042",
+      "client_id": "codex",
+      "context_receipt_id": "locus:context_receipt:0043",
+      "destination": "codex",
+      "included_item_ids": [
+        {
+          "disclosure_form": "bounded_envelope",
+          "item_id": "locus:envelope:synthetic-001",
+          "provenance_class": "current_interaction"
+        },
+        {
+          "disclosure_form": "statement_with_citations",
+          "item_id": "locus:memory:accepted-001",
+          "provenance_class": "durable_memory"
+        }
+      ],
+      "omissions": [],
+      "operation": "recall",
+      "policy_decision_id": "locus:policy:0040",
+      "redactions": [],
+      "request_id": "locus:request:0020",
+      "serialized_hash": "sha256:d826f22a948b0a630d971d3fec6d4070a2a0b6dbb3c5d57e227fd5c3f6ee55c8"
+    },
+    "current_bundle": {
+      "bundle_id": "locus:bundle:0006",
+      "current_context": {
+        "attachment_ids": [],
+        "envelope_id": "locus:envelope:synthetic-001",
+        "envelope_version": "v1",
+        "memories": [],
+        "omissions": [
+          "raw_history_not_requested"
+        ],
+        "policy_receipt_id": "locus:policy_receipt:synthetic-001",
+        "recent_steps": [
+          "opened synthetic source",
+          "selected synthetic target"
+        ],
+        "referent_graph": {
+          "graph_id": "locus:referent_graph:synthetic-001",
+          "referents": [
+            {
+              "evidence_ids": [
+                "locus:evidence:synthetic-001"
+              ],
+              "locator": "synthetic-component:source",
+              "referent_id": "locus:referent:source-001",
+              "source": {
+                "application": "SyntheticEditor",
+                "document": "fixture://phase-1/task-alpha",
+                "locator": "synthetic-line:1-2",
+                "source_ref": "locus:source:allowed-001"
+              },
+              "state": "resolved"
+            },
+            {
+              "evidence_ids": [
+                "locus:evidence:synthetic-001"
+              ],
+              "locator": "synthetic-component:target",
+              "referent_id": "locus:referent:target-001",
+              "source": {
+                "application": "SyntheticEditor",
+                "document": "fixture://phase-1/task-alpha",
+                "locator": "synthetic-line:8-9",
+                "source_ref": "locus:source:allowed-001"
+              },
+              "state": "resolved"
+            }
+          ],
+          "relations": [
+            {
+              "from_referent_id": "locus:referent:source-001",
+              "relation": "apply_to",
+              "to_referent_id": "locus:referent:target-001"
+            }
+          ]
+        },
+        "token_count": 82,
+        "user_input": "Apply the bounded source pattern to the synthetic target."
+      },
+      "effective_token_budget": 4000,
+      "evidence": [],
+      "memories": [],
+      "omissions": [],
+      "token_count": 97,
+      "uncertainties": []
+    },
+    "deliveries": {
+      "indeterminate": {
+        "bundle_id": "locus:bundle:0042",
+        "client_id": "codex",
+        "client_persistence": "expected",
+        "context_receipt_id": "locus:context_receipt:0043",
+        "deletion_connector": "none",
+        "delivered_item_ids": [
+          "locus:envelope:synthetic-001",
+          "locus:memory:accepted-001"
+        ],
+        "delivery_id": "locus:delivery:0049",
+        "initial_state": "indeterminate",
+        "observed_correction_epoch": 0,
+        "observed_deletion_epoch": 0,
+        "policy_decision_id": "locus:policy:0040",
+        "policy_revision": 1,
+        "serialized_hash": "sha256:d826f22a948b0a630d971d3fec6d4070a2a0b6dbb3c5d57e227fd5c3f6ee55c8",
+        "transport": "mcp_stdio",
+        "transport_session_ref": "locus:session:codex-001"
+      },
+      "known_external_copies": [
+        "locus:delivery:0048"
+      ],
+      "not_sent": {
+        "acknowledgement": "none",
+        "delivery_id": "locus:delivery:0070",
+        "final_item_ids": [
+          "locus:envelope:synthetic-001",
+          "locus:memory:accepted-001"
+        ],
+        "final_serialized_hash": "sha256:d826f22a948b0a630d971d3fec6d4070a2a0b6dbb3c5d57e227fd5c3f6ee55c8",
+        "outcome": "not_sent"
+      },
+      "possible_external_copies": [
+        "locus:delivery:0049"
+      ],
+      "successful": {
+        "acknowledgement": "mcp_ack",
+        "delivery_id": "locus:delivery:0048",
+        "final_item_ids": [
+          "locus:envelope:synthetic-001",
+          "locus:memory:accepted-001"
+        ],
+        "final_serialized_hash": "sha256:d826f22a948b0a630d971d3fec6d4070a2a0b6dbb3c5d57e227fd5c3f6ee55c8",
+        "outcome": "successful"
+      }
+    },
+    "derived_generation": {
+      "extractor_model": "deterministic-fixture",
+      "extractor_provider": "synthetic-local",
+      "generation_id": "locus:generation:synthetic-v1",
+      "normalizer_version": "identity-normalizer-v1",
+      "schema_version": "v1",
+      "source_seq_end": 2,
+      "source_seq_start": 1,
+      "state": "active"
+    },
+    "duplicate": {
+      "admission_id": "locus:admission:synthetic-001",
+      "content_hash": "sha256:223de8af144a8142e4707f1130c9c8653a2dc9ecb6aa1019179eb399dc6574b4",
+      "idempotency_key": "fixture-admit-001",
+      "journal_seq": 1,
+      "observation_id": "locus:observation:synthetic-001",
+      "outcome": "duplicate"
+    },
+    "health": {
+      "active_generation_id": "locus:generation:synthetic-v1",
+      "backend_mode": "local",
+      "backend_network": "denied",
+      "context_plane": "available",
+      "contract": "available",
+      "contract_version": "v1",
+      "control_plane": "available",
+      "correction_epoch": 1,
+      "data_plane": "available",
+      "deletion_epoch": 1,
+      "hosted_egress": "governance_only",
+      "storage": "in_memory"
+    },
+    "hosted_egress": {
+      "attempt": {
+        "approved_item_ids": [
+          "locus:observation:synthetic-001"
+        ],
+        "egress_id": "locus:egress:synthetic-001",
+        "observed_correction_epoch": 1,
+        "observed_deletion_epoch": 1,
+        "policy_revision": 1,
+        "serialized_hash": "sha256:5bd6e6319c2599a9c2bca58f9bddfaaae6de3fe147883f13c7df404e2c515018",
+        "state": "indeterminate"
+      },
+      "receipt": {
+        "egress_id": "locus:egress:synthetic-001",
+        "outcome": "successful",
+        "provider_acknowledgement": "fixture-provider-ack"
+      }
+    },
+    "identities": {
+      "claude_code": {
+        "effective_scopes": [
+          "current.read",
+          "memory.search",
+          "memory.inspect",
+          "memory.assert",
+          "memory.propose_correction",
+          "memory.propose_deletion",
+          "policy.evaluate"
+        ],
+        "principal_id": "locus:principal:claude-code-ordinary",
+        "role": "ordinary_client"
+      },
+      "codex": {
+        "effective_scopes": [
+          "current.read",
+          "memory.search",
+          "memory.inspect",
+          "memory.assert",
+          "memory.propose_correction",
+          "memory.propose_deletion",
+          "policy.evaluate"
+        ],
+        "principal_id": "locus:principal:codex-ordinary",
+        "role": "ordinary_client"
+      },
+      "cursor": {
+        "effective_scopes": [
+          "current.read",
+          "memory.search",
+          "memory.inspect",
+          "memory.assert",
+          "memory.propose_correction",
+          "memory.propose_deletion",
+          "policy.evaluate"
+        ],
+        "principal_id": "locus:principal:cursor-ordinary",
+        "role": "ordinary_client"
+      },
+      "hermes": {
+        "effective_scopes": [
+          "current.read",
+          "memory.search",
+          "memory.inspect",
+          "memory.assert",
+          "memory.propose_correction",
+          "memory.propose_deletion",
+          "policy.evaluate"
+        ],
+        "principal_id": "locus:principal:hermes-ordinary",
+        "role": "ordinary_client"
+      },
+      "locus_app": {
+        "effective_scopes": [
+          "current.read",
+          "memory.search",
+          "memory.inspect",
+          "memory.assert",
+          "memory.propose_correction",
+          "memory.propose_deletion",
+          "policy.evaluate"
+        ],
+        "principal_id": "locus:principal:locus-app-ordinary",
+        "role": "ordinary_client"
+      }
+    },
+    "inspect": {
+      "correction_id": null,
+      "deletion_epoch": 0,
+      "effective_item_budget": 6,
+      "effective_token_budget": 4000,
+      "item": {
+        "assertion_origin": "user_confirmed",
+        "contradicts": [],
+        "current_statement": "Use bounded deterministic context for task alpha.",
+        "evidence_refs": [
+          "locus:evidence:synthetic-001"
+        ],
+        "generation_id": "locus:generation:synthetic-v1",
+        "kind": "work_state",
+        "memory_id": "locus:memory:accepted-001",
+        "status": "current",
+        "supersedes": [],
+        "supports": []
+      },
+      "omissions": [],
+      "provenance": [
+        {
+          "author_origin": "application",
+          "evidence_id": "locus:evidence:synthetic-001",
+          "generation_id": "locus:generation:synthetic-v1",
+          "observation_id": "locus:observation:synthetic-001",
+          "obtained_by": "app_api",
+          "source": {
+            "application": "SyntheticEditor",
+            "document": "fixture://phase-1/task-alpha",
+            "locator": "synthetic-line:1-2",
+            "source_ref": "locus:source:allowed-001"
+          },
+          "status": "current",
+          "transformation_chain": [
+            "synthetic_fixture",
+            "identity_normalizer_v1"
+          ]
+        }
+      ]
+    },
+    "maturation": [
+      {
+        "from_stage": "temporary_rolling_checkpoint",
+        "gate": "policy_admission",
+        "subject_id": "locus:observation:synthetic-001",
+        "to_stage": "admitted_observation",
+        "transition_id": "locus:transition:001"
+      },
+      {
+        "from_stage": "admitted_observation",
+        "gate": "explicit_attention_session",
+        "subject_id": "locus:observation:synthetic-001",
+        "to_stage": "grounded_episode",
+        "transition_id": "locus:transition:002"
+      },
+      {
+        "from_stage": "grounded_episode",
+        "gate": "cited_extraction",
+        "subject_id": "locus:candidate:synthetic-001",
+        "to_stage": "derived_candidate_memory",
+        "transition_id": "locus:transition:003"
+      },
+      {
+        "from_stage": "derived_candidate_memory",
+        "gate": "outcome_accepted",
+        "subject_id": "locus:memory:accepted-001",
+        "to_stage": "durable_consolidated_memory_view",
+        "transition_id": "locus:transition:004"
+      }
+    ],
+    "proposal_kinds": [
+      "save",
+      "correction",
+      "deletion",
+      "accept_outcome"
+    ],
+    "rebuild": {
+      "applied_correction_ids": [
+        "locus:correction:0055"
+      ],
+      "dry_run": true,
+      "excluded_deleted_ids": [
+        "locus:candidate:delete-001",
+        "locus:memory:accepted-001"
+      ],
+      "generation_id": "locus:generation:dry-run-v2",
+      "included_item_ids": [],
+      "manifest_hash": "sha256:7ddc8d2a677a46a5c74d6fb48bdc6bdc7591bdd1bfeac6901507e84430b4b02c",
+      "observed_correction_epoch": 1,
+      "observed_deletion_epoch": 1,
+      "published": false,
+      "rebuild_id": "locus:rebuild:synthetic-001",
+      "state": "validated"
+    },
+    "recall_bundle": {
+      "bundle_id": "locus:bundle:0042",
+      "current_context": {
+        "attachment_ids": [],
+        "envelope_id": "locus:envelope:synthetic-001",
+        "envelope_version": "v1",
+        "memories": [],
+        "omissions": [
+          "raw_history_not_requested"
+        ],
+        "policy_receipt_id": "locus:policy_receipt:synthetic-001",
+        "recent_steps": [
+          "opened synthetic source",
+          "selected synthetic target"
+        ],
+        "referent_graph": {
+          "graph_id": "locus:referent_graph:synthetic-001",
+          "referents": [
+            {
+              "evidence_ids": [
+                "locus:evidence:synthetic-001"
+              ],
+              "locator": "synthetic-component:source",
+              "referent_id": "locus:referent:source-001",
+              "source": {
+                "application": "SyntheticEditor",
+                "document": "fixture://phase-1/task-alpha",
+                "locator": "synthetic-line:1-2",
+                "source_ref": "locus:source:allowed-001"
+              },
+              "state": "resolved"
+            },
+            {
+              "evidence_ids": [
+                "locus:evidence:synthetic-001"
+              ],
+              "locator": "synthetic-component:target",
+              "referent_id": "locus:referent:target-001",
+              "source": {
+                "application": "SyntheticEditor",
+                "document": "fixture://phase-1/task-alpha",
+                "locator": "synthetic-line:8-9",
+                "source_ref": "locus:source:allowed-001"
+              },
+              "state": "resolved"
+            }
+          ],
+          "relations": [
+            {
+              "from_referent_id": "locus:referent:source-001",
+              "relation": "apply_to",
+              "to_referent_id": "locus:referent:target-001"
+            }
+          ]
+        },
+        "token_count": 82,
+        "user_input": "Apply the bounded source pattern to the synthetic target."
+      },
+      "effective_token_budget": 4000,
+      "evidence": [
+        {
+          "evidence_id": "locus:evidence:synthetic-001",
+          "excerpt": "Synthetic decision: use bounded deterministic context for task alpha.",
+          "provenance": {
+            "author_origin": "application",
+            "evidence_id": "locus:evidence:synthetic-001",
+            "generation_id": "locus:generation:synthetic-v1",
+            "observation_id": "locus:observation:synthetic-001",
+            "obtained_by": "app_api",
+            "source": {
+              "application": "SyntheticEditor",
+              "document": "fixture://phase-1/task-alpha",
+              "locator": "synthetic-line:1-2",
+              "source_ref": "locus:source:allowed-001"
+            },
+            "status": "current",
+            "transformation_chain": [
+              "synthetic_fixture",
+              "identity_normalizer_v1"
+            ]
+          }
+        }
+      ],
+      "memories": [
+        {
+          "evidence_ids": [
+            "locus:evidence:synthetic-001"
+          ],
+          "memory_id": "locus:memory:accepted-001",
+          "origin": "user_confirmed",
+          "statement": "Use bounded deterministic context for task alpha.",
+          "status": "current",
+          "why_included": [
+            "query_match",
+            "deterministic_rank"
+          ]
+        }
+      ],
+      "omissions": [],
+      "token_count": 155,
+      "uncertainties": []
+    },
+    "tight_budget_bundle": {
+      "bundle_id": "locus:bundle:0046",
+      "effective_token_budget": 30,
+      "evidence": [],
+      "memories": [],
+      "omissions": [
+        "budget_truncated:locus:memory:accepted-001"
+      ],
+      "token_count": 15,
+      "uncertainties": []
+    }
+  },
+  "normalized_result_hash": "sha256:9cfd3b016701c8aa9c8267ef30f97fc09c9cdbc0b74fc9e135ad572152e20287",
+  "scenario_id": "locus:scenario:phase1-v1"
+}

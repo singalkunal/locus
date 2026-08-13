@@ -1,0 +1,207 @@
+{
+  "$defs": {
+    "AuthorityClass": {
+      "enum": [
+        "observation",
+        "user_statement",
+        "user_instruction",
+        "source_statement",
+        "agent_report",
+        "model_hypothesis"
+      ],
+      "title": "AuthorityClass",
+      "type": "string"
+    }
+  },
+  "$id": "https://locus.local/contracts/v2/candidate_memory.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "assertion_origin": {
+      "enum": [
+        "user",
+        "source",
+        "agent",
+        "model"
+      ],
+      "title": "Assertion Origin",
+      "type": "string"
+    },
+    "authority_class": {
+      "$ref": "#/$defs/AuthorityClass"
+    },
+    "candidate_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Candidate Id",
+      "type": "string"
+    },
+    "confidence_basis": {
+      "items": {
+        "enum": [
+          "source_directness",
+          "distinct_source_count",
+          "extractor_score",
+          "user_confirmation",
+          "conflict_present"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Confidence Basis",
+      "type": "array"
+    },
+    "episode_refs": {
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Episode Refs",
+      "type": "array"
+    },
+    "evidence_refs": {
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Evidence Refs",
+      "type": "array"
+    },
+    "generation_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Generation Id",
+      "type": "string"
+    },
+    "generator_version": {
+      "minLength": 1,
+      "title": "Generator Version",
+      "type": "string"
+    },
+    "grounding_state": {
+      "enum": [
+        "entailed",
+        "user_stated",
+        "hypothesis",
+        "disputed"
+      ],
+      "title": "Grounding State",
+      "type": "string"
+    },
+    "input_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Input Hash",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "fact",
+        "constraint",
+        "decision",
+        "rationale",
+        "rejected_option",
+        "commitment",
+        "completion",
+        "work_state",
+        "next_action",
+        "hypothesis"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "recorded_from": {
+      "format": "date-time",
+      "title": "Recorded From",
+      "type": "string"
+    },
+    "recorded_to": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Recorded To"
+    },
+    "run_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "statement": {
+      "minLength": 1,
+      "title": "Statement",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "proposed",
+        "provisional",
+        "rejected",
+        "invalidated",
+        "deleted"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "valid_from": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Valid From"
+    },
+    "valid_time_basis": {
+      "enum": [
+        "unknown",
+        "source_explicit",
+        "user_explicit"
+      ],
+      "title": "Valid Time Basis",
+      "type": "string"
+    },
+    "valid_to": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Valid To"
+    }
+  },
+  "required": [
+    "candidate_id",
+    "statement",
+    "kind",
+    "evidence_refs",
+    "episode_refs",
+    "assertion_origin",
+    "authority_class",
+    "grounding_state",
+    "valid_time_basis",
+    "recorded_from",
+    "confidence_basis",
+    "run_id",
+    "generator_version",
+    "input_hash",
+    "generation_id",
+    "status"
+  ],
+  "title": "CandidateMemory",
+  "type": "object"
+}

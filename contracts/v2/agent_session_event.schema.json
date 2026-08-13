@@ -1,0 +1,185 @@
+{
+  "$id": "https://locus.local/contracts/v2/agent_session_event.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "author_origin": {
+      "anyOf": [
+        {
+          "const": "agent",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Author Origin"
+    },
+    "authority_class": {
+      "anyOf": [
+        {
+          "const": "agent_report",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Authority Class"
+    },
+    "bundle_id": {
+      "anyOf": [
+        {
+          "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Bundle Id"
+    },
+    "content": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Content"
+    },
+    "context_receipt_id": {
+      "anyOf": [
+        {
+          "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Context Receipt Id"
+    },
+    "destination_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Destination Id",
+      "type": "string"
+    },
+    "event_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Event Id",
+      "type": "string"
+    },
+    "event_type": {
+      "enum": [
+        "discovered",
+        "connected",
+        "session_started",
+        "session_resumed",
+        "workspace_selected",
+        "turn_started",
+        "answer_delta",
+        "proposal",
+        "status",
+        "cancelled",
+        "expansion_requested",
+        "expansion_dispatched",
+        "receipt_acknowledged",
+        "proposal_acknowledged",
+        "disconnected"
+      ],
+      "title": "Event Type",
+      "type": "string"
+    },
+    "occurred_at": {
+      "format": "date-time",
+      "title": "Occurred At",
+      "type": "string"
+    },
+    "outcome": {
+      "anyOf": [
+        {
+          "enum": [
+            "accepted",
+            "rejected",
+            "cancelled",
+            "indeterminate"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Outcome"
+    },
+    "serialized_hash": {
+      "anyOf": [
+        {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Serialized Hash"
+    },
+    "session_ref": {
+      "anyOf": [
+        {
+          "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Session Ref"
+    },
+    "turn_ref": {
+      "anyOf": [
+        {
+          "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Turn Ref"
+    },
+    "workspace_ref": {
+      "anyOf": [
+        {
+          "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Workspace Ref"
+    }
+  },
+  "required": [
+    "event_id",
+    "event_type",
+    "occurred_at",
+    "destination_id"
+  ],
+  "title": "AgentSessionEvent",
+  "type": "object"
+}

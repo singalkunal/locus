@@ -1,0 +1,140 @@
+{
+  "$defs": {
+    "Operation": {
+      "enum": [
+        "admit",
+        "current_context",
+        "recall",
+        "inspect",
+        "propose_save",
+        "propose_correction",
+        "propose_delete",
+        "commit_proposal",
+        "evaluate_policy",
+        "issue_grant",
+        "revoke_grant",
+        "rebuild",
+        "health",
+        "get_context_receipt",
+        "list_delivery_receipts"
+      ],
+      "title": "Operation",
+      "type": "string"
+    },
+    "SafeError": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "SafeError",
+      "type": "object"
+    }
+  },
+  "$id": "https://locus.local/contracts/v1/agent_context_result.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "context_receipt_id": {
+      "anyOf": [
+        {
+          "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Context Receipt Id"
+    },
+    "contract_version": {
+      "const": "v1",
+      "default": "v1",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "error": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SafeError"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "operation": {
+      "$ref": "#/$defs/Operation"
+    },
+    "outcome": {
+      "enum": [
+        "succeeded",
+        "proposed",
+        "denied",
+        "unavailable",
+        "failed"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    },
+    "owned_object_ids": {
+      "default": [],
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "title": "Owned Object Ids",
+      "type": "array"
+    },
+    "payload": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Payload"
+    },
+    "policy_decision_id": {
+      "anyOf": [
+        {
+          "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Policy Decision Id"
+    },
+    "request_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Request Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "operation",
+    "request_id",
+    "outcome"
+  ],
+  "title": "AgentContextResult",
+  "type": "object"
+}

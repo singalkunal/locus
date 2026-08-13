@@ -1,0 +1,95 @@
+{
+  "$id": "https://locus.local/contracts/v1/candidate_memory.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "assertion_origin": {
+      "enum": [
+        "user_confirmed",
+        "user_stated",
+        "source_stated",
+        "agent_reported",
+        "model_inferred"
+      ],
+      "title": "Assertion Origin",
+      "type": "string"
+    },
+    "candidate_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Candidate Id",
+      "type": "string"
+    },
+    "candidate_status": {
+      "enum": [
+        "proposed",
+        "provisional",
+        "rejected",
+        "suppressed",
+        "deleted"
+      ],
+      "title": "Candidate Status",
+      "type": "string"
+    },
+    "evidence_refs": {
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "title": "Evidence Refs",
+      "type": "array"
+    },
+    "extracted_at": {
+      "format": "date-time",
+      "title": "Extracted At",
+      "type": "string"
+    },
+    "extractor_version": {
+      "title": "Extractor Version",
+      "type": "string"
+    },
+    "generation_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Generation Id",
+      "type": "string"
+    },
+    "input_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Input Hash",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "fact",
+        "constraint",
+        "decision",
+        "rationale",
+        "rejected_option",
+        "commitment",
+        "completion",
+        "work_state",
+        "next_action",
+        "explanation"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "statement": {
+      "title": "Statement",
+      "type": "string"
+    }
+  },
+  "required": [
+    "candidate_id",
+    "statement",
+    "kind",
+    "assertion_origin",
+    "evidence_refs",
+    "extracted_at",
+    "extractor_version",
+    "input_hash",
+    "generation_id",
+    "candidate_status"
+  ],
+  "title": "CandidateMemory",
+  "type": "object"
+}

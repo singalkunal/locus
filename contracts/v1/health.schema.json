@@ -1,0 +1,81 @@
+{
+  "$id": "https://locus.local/contracts/v1/health.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "active_generation_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Active Generation Id",
+      "type": "string"
+    },
+    "backend_mode": {
+      "const": "local",
+      "title": "Backend Mode",
+      "type": "string"
+    },
+    "backend_network": {
+      "const": "denied",
+      "title": "Backend Network",
+      "type": "string"
+    },
+    "context_plane": {
+      "const": "available",
+      "title": "Context Plane",
+      "type": "string"
+    },
+    "contract": {
+      "const": "available",
+      "title": "Contract",
+      "type": "string"
+    },
+    "contract_version": {
+      "const": "v1",
+      "default": "v1",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "control_plane": {
+      "const": "available",
+      "title": "Control Plane",
+      "type": "string"
+    },
+    "correction_epoch": {
+      "title": "Correction Epoch",
+      "type": "integer"
+    },
+    "data_plane": {
+      "const": "available",
+      "title": "Data Plane",
+      "type": "string"
+    },
+    "deletion_epoch": {
+      "title": "Deletion Epoch",
+      "type": "integer"
+    },
+    "hosted_egress": {
+      "const": "governance_only",
+      "title": "Hosted Egress",
+      "type": "string"
+    },
+    "storage": {
+      "const": "in_memory",
+      "title": "Storage",
+      "type": "string"
+    }
+  },
+  "required": [
+    "contract",
+    "data_plane",
+    "control_plane",
+    "context_plane",
+    "storage",
+    "backend_mode",
+    "backend_network",
+    "hosted_egress",
+    "active_generation_id",
+    "correction_epoch",
+    "deletion_epoch"
+  ],
+  "title": "Health",
+  "type": "object"
+}

@@ -1,0 +1,16 @@
+{
+  "fixture_id": "locus:fixture:gate3-memory-correctness",
+  "clock_start": "2026-08-01T09:00:00Z",
+  "observation_id": "locus:observation:gate3-bill-317",
+  "evidence_id": "locus:evidence:gate3-bill-317",
+  "episode_id": "locus:episode:gate3-bill-317",
+  "memory_id": "locus:memory:gate3-bill-317-original",
+  "corrected_memory_id": "locus:memory:gate3-bill-317-corrected",
+  "conflicting_memory_id": "locus:memory:gate3-bill-317-conflict",
+  "source_ref": "locus:source:gate3-bill-317",
+  "source_locator": "fixture://gate3/bill-317#retry",
+  "evidence_text": "Synthetic BILL-317 note: exponential retry was selected before the later user correction.",
+  "original_statement": "Keep exponential retry backoff for BILL-317.",
+  "corrected_statement": "Use bounded linear retry for BILL-317.",
+  "conflicting_statement": "Use exponential retry for BILL-317."
+}

@@ -1,0 +1,117 @@
+{
+  "$defs": {
+    "Operation": {
+      "enum": [
+        "admit",
+        "current_context",
+        "recall",
+        "inspect",
+        "propose_save",
+        "propose_correction",
+        "propose_delete",
+        "commit_proposal",
+        "evaluate_policy",
+        "issue_grant",
+        "revoke_grant",
+        "rebuild",
+        "health",
+        "get_context_receipt",
+        "list_delivery_receipts"
+      ],
+      "title": "Operation",
+      "type": "string"
+    },
+    "Role": {
+      "enum": [
+        "ordinary_client",
+        "acquisition_producer",
+        "confirmation_principal",
+        "maintainer",
+        "headless_fixture"
+      ],
+      "title": "Role",
+      "type": "string"
+    },
+    "WireAgentContextRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "contract_version": {
+          "const": "v1",
+          "default": "v1",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "operation": {
+          "$ref": "#/$defs/Operation"
+        },
+        "payload": {
+          "additionalProperties": true,
+          "title": "Payload",
+          "type": "object"
+        },
+        "request_id": {
+          "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+          "title": "Request Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "operation",
+        "request_id",
+        "payload"
+      ],
+      "title": "WireAgentContextRequest",
+      "type": "object"
+    }
+  },
+  "$id": "https://locus.local/contracts/v1/authenticated_agent_context_request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "authenticated_role": {
+      "$ref": "#/$defs/Role"
+    },
+    "client_id": {
+      "enum": [
+        "locus_app",
+        "codex",
+        "claude_code",
+        "cursor",
+        "hermes",
+        "fixture"
+      ],
+      "title": "Client Id",
+      "type": "string"
+    },
+    "effective_scopes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Effective Scopes",
+      "type": "array"
+    },
+    "principal_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Principal Id",
+      "type": "string"
+    },
+    "transport_session_ref": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Transport Session Ref",
+      "type": "string"
+    },
+    "wire_request": {
+      "$ref": "#/$defs/WireAgentContextRequest"
+    }
+  },
+  "required": [
+    "wire_request",
+    "client_id",
+    "principal_id",
+    "authenticated_role",
+    "effective_scopes",
+    "transport_session_ref"
+  ],
+  "title": "AuthenticatedAgentContextRequest",
+  "type": "object"
+}

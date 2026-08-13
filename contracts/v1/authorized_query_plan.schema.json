@@ -1,0 +1,109 @@
+{
+  "$id": "https://locus.local/contracts/v1/authorized_query_plan.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "allowed_data_classes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Allowed Data Classes",
+      "type": "array"
+    },
+    "allowed_item_ids": {
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "title": "Allowed Item Ids",
+      "type": "array"
+    },
+    "effective_item_budget": {
+      "maximum": 6,
+      "minimum": 0,
+      "title": "Effective Item Budget",
+      "type": "integer"
+    },
+    "effective_scopes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Effective Scopes",
+      "type": "array"
+    },
+    "effective_token_budget": {
+      "maximum": 4000,
+      "minimum": 1,
+      "title": "Effective Token Budget",
+      "type": "integer"
+    },
+    "observed_correction_epoch": {
+      "minimum": 0,
+      "title": "Observed Correction Epoch",
+      "type": "integer"
+    },
+    "observed_deletion_epoch": {
+      "minimum": 0,
+      "title": "Observed Deletion Epoch",
+      "type": "integer"
+    },
+    "plan_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Plan Id",
+      "type": "string"
+    },
+    "policy_decision_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Policy Decision Id",
+      "type": "string"
+    },
+    "policy_revision": {
+      "title": "Policy Revision",
+      "type": "integer"
+    },
+    "principal_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Principal Id",
+      "type": "string"
+    },
+    "redactions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Redactions",
+      "type": "array"
+    },
+    "retrieval_lanes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Retrieval Lanes",
+      "type": "array"
+    },
+    "source_time_filters": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Source Time Filters",
+      "type": "array"
+    }
+  },
+  "required": [
+    "plan_id",
+    "policy_decision_id",
+    "policy_revision",
+    "principal_id",
+    "effective_scopes",
+    "allowed_item_ids",
+    "allowed_data_classes",
+    "redactions",
+    "source_time_filters",
+    "retrieval_lanes",
+    "effective_item_budget",
+    "effective_token_budget",
+    "observed_correction_epoch",
+    "observed_deletion_epoch"
+  ],
+  "title": "AuthorizedQueryPlan",
+  "type": "object"
+}

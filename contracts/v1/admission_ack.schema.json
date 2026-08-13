@@ -1,0 +1,49 @@
+{
+  "$id": "https://locus.local/contracts/v1/admission_ack.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "admission_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Admission Id",
+      "type": "string"
+    },
+    "content_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Content Hash",
+      "type": "string"
+    },
+    "idempotency_key": {
+      "title": "Idempotency Key",
+      "type": "string"
+    },
+    "journal_seq": {
+      "minimum": 1,
+      "title": "Journal Seq",
+      "type": "integer"
+    },
+    "observation_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Observation Id",
+      "type": "string"
+    },
+    "outcome": {
+      "enum": [
+        "admitted",
+        "duplicate"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    }
+  },
+  "required": [
+    "admission_id",
+    "observation_id",
+    "idempotency_key",
+    "outcome",
+    "content_hash",
+    "journal_seq"
+  ],
+  "title": "AdmissionAck",
+  "type": "object"
+}

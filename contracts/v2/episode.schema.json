@@ -1,0 +1,86 @@
+{
+  "$id": "https://locus.local/contracts/v2/episode.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "boundary_basis": {
+      "enum": [
+        "explicit_interaction",
+        "source_transition",
+        "idle_gap",
+        "corrected"
+      ],
+      "title": "Boundary Basis",
+      "type": "string"
+    },
+    "ended_at": {
+      "format": "date-time",
+      "title": "Ended At",
+      "type": "string"
+    },
+    "episode_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Episode Id",
+      "type": "string"
+    },
+    "evidence_refs": {
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Evidence Refs",
+      "type": "array"
+    },
+    "grounding_state": {
+      "enum": [
+        "grounded",
+        "partially_grounded"
+      ],
+      "title": "Grounding State",
+      "type": "string"
+    },
+    "observation_ids": {
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Observation Ids",
+      "type": "array"
+    },
+    "recorded_at": {
+      "format": "date-time",
+      "title": "Recorded At",
+      "type": "string"
+    },
+    "started_at": {
+      "format": "date-time",
+      "title": "Started At",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "open",
+        "sealed",
+        "superseded",
+        "deleted"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "episode_id",
+    "observation_ids",
+    "evidence_refs",
+    "started_at",
+    "ended_at",
+    "recorded_at",
+    "boundary_basis",
+    "grounding_state",
+    "status"
+  ],
+  "title": "Episode",
+  "type": "object"
+}

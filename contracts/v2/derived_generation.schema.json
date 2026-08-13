@@ -1,0 +1,132 @@
+{
+  "$id": "https://locus.local/contracts/v2/derived_generation.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "correction_epoch": {
+      "minimum": 0,
+      "title": "Correction Epoch",
+      "type": "integer"
+    },
+    "deletion_epoch": {
+      "minimum": 0,
+      "title": "Deletion Epoch",
+      "type": "integer"
+    },
+    "embedding_dimension": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Embedding Dimension"
+    },
+    "embedding_model": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Embedding Model"
+    },
+    "extractor_version": {
+      "minLength": 1,
+      "title": "Extractor Version",
+      "type": "string"
+    },
+    "generation_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Generation Id",
+      "type": "string"
+    },
+    "index_version": {
+      "minLength": 1,
+      "title": "Index Version",
+      "type": "string"
+    },
+    "manifest_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Manifest Hash",
+      "type": "string"
+    },
+    "normalizer_version": {
+      "minLength": 1,
+      "title": "Normalizer Version",
+      "type": "string"
+    },
+    "policy_revision": {
+      "minimum": 1,
+      "title": "Policy Revision",
+      "type": "integer"
+    },
+    "quality_report_ref": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Quality Report Ref",
+      "type": "string"
+    },
+    "ranker_version": {
+      "minLength": 1,
+      "title": "Ranker Version",
+      "type": "string"
+    },
+    "schema_version": {
+      "minLength": 1,
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "segmenter_version": {
+      "minLength": 1,
+      "title": "Segmenter Version",
+      "type": "string"
+    },
+    "source_seq_end": {
+      "minimum": 1,
+      "title": "Source Seq End",
+      "type": "integer"
+    },
+    "source_seq_start": {
+      "minimum": 1,
+      "title": "Source Seq Start",
+      "type": "integer"
+    },
+    "state": {
+      "enum": [
+        "building",
+        "validating",
+        "active",
+        "retired",
+        "failed"
+      ],
+      "title": "State",
+      "type": "string"
+    }
+  },
+  "required": [
+    "generation_id",
+    "schema_version",
+    "normalizer_version",
+    "segmenter_version",
+    "extractor_version",
+    "ranker_version",
+    "index_version",
+    "source_seq_start",
+    "source_seq_end",
+    "correction_epoch",
+    "deletion_epoch",
+    "policy_revision",
+    "state",
+    "quality_report_ref",
+    "manifest_hash"
+  ],
+  "title": "DerivedGeneration",
+  "type": "object"
+}

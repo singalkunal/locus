@@ -1,0 +1,88 @@
+{
+  "$id": "https://locus.local/contracts/v1/memory_view.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "assertion_origin": {
+      "title": "Assertion Origin",
+      "type": "string"
+    },
+    "contradicts": {
+      "default": [],
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "title": "Contradicts",
+      "type": "array"
+    },
+    "current_statement": {
+      "title": "Current Statement",
+      "type": "string"
+    },
+    "evidence_refs": {
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "title": "Evidence Refs",
+      "type": "array"
+    },
+    "generation_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Generation Id",
+      "type": "string"
+    },
+    "kind": {
+      "title": "Kind",
+      "type": "string"
+    },
+    "memory_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Memory Id",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "current",
+        "historical",
+        "disputed",
+        "completed",
+        "rejected",
+        "forgotten",
+        "deleted"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "supersedes": {
+      "default": [],
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "title": "Supersedes",
+      "type": "array"
+    },
+    "supports": {
+      "default": [],
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "title": "Supports",
+      "type": "array"
+    }
+  },
+  "required": [
+    "memory_id",
+    "current_statement",
+    "kind",
+    "assertion_origin",
+    "status",
+    "evidence_refs",
+    "generation_id"
+  ],
+  "title": "MemoryView",
+  "type": "object"
+}

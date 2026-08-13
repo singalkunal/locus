@@ -1,0 +1,96 @@
+{
+  "$id": "https://locus.local/contracts/v2/reflection_feedback_recorded.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "enum": [
+        "useful",
+        "not_useful",
+        "correct",
+        "save",
+        "promote",
+        "reject",
+        "relate",
+        "separate",
+        "follow_up",
+        "more_like_this",
+        "less_like_this",
+        "edit_policy"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "actor": {
+      "const": "user_confirmation",
+      "title": "Actor",
+      "type": "string"
+    },
+    "actor_principal_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Actor Principal Id",
+      "type": "string"
+    },
+    "brief_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Brief Id",
+      "type": "string"
+    },
+    "feedback_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Feedback Id",
+      "type": "string"
+    },
+    "idempotency_key": {
+      "minLength": 1,
+      "title": "Idempotency Key",
+      "type": "string"
+    },
+    "item_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Item Id",
+      "type": "string"
+    },
+    "policy_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Policy Id",
+      "type": "string"
+    },
+    "policy_version": {
+      "minimum": 1,
+      "title": "Policy Version",
+      "type": "integer"
+    },
+    "reason": {
+      "minLength": 1,
+      "title": "Reason",
+      "type": "string"
+    },
+    "recorded_at": {
+      "format": "date-time",
+      "title": "Recorded At",
+      "type": "string"
+    },
+    "scope_binding": {
+      "minLength": 1,
+      "title": "Scope Binding",
+      "type": "string"
+    }
+  },
+  "required": [
+    "feedback_id",
+    "brief_id",
+    "item_id",
+    "policy_id",
+    "policy_version",
+    "action",
+    "scope_binding",
+    "reason",
+    "recorded_at",
+    "actor",
+    "actor_principal_id",
+    "idempotency_key"
+  ],
+  "title": "ReflectionFeedbackRecorded",
+  "type": "object"
+}

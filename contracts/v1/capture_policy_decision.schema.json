@@ -1,0 +1,52 @@
+{
+  "$id": "https://locus.local/contracts/v1/capture_policy_decision.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "decision_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Decision Id",
+      "type": "string"
+    },
+    "policy_revision": {
+      "minimum": 1,
+      "title": "Policy Revision",
+      "type": "integer"
+    },
+    "released_data_classes": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Released Data Classes",
+      "type": "array"
+    },
+    "rule_id": {
+      "title": "Rule Id",
+      "type": "string"
+    },
+    "source_ref": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Source Ref",
+      "type": "string"
+    },
+    "verdict": {
+      "enum": [
+        "admitted",
+        "redacted",
+        "excluded"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    }
+  },
+  "required": [
+    "decision_id",
+    "policy_revision",
+    "source_ref",
+    "verdict",
+    "rule_id"
+  ],
+  "title": "CapturePolicyDecision",
+  "type": "object"
+}

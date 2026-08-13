@@ -1,0 +1,44 @@
+{
+  "$id": "https://locus.local/contracts/v1/hosted_egress_receipt.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "egress_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Egress Id",
+      "type": "string"
+    },
+    "finalized_at": {
+      "format": "date-time",
+      "title": "Finalized At",
+      "type": "string"
+    },
+    "outcome": {
+      "enum": [
+        "successful",
+        "not_sent"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    },
+    "provider_acknowledgement": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Provider Acknowledgement"
+    }
+  },
+  "required": [
+    "egress_id",
+    "finalized_at",
+    "outcome"
+  ],
+  "title": "HostedEgressReceipt",
+  "type": "object"
+}

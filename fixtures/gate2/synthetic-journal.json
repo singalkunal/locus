@@ -1,0 +1,16 @@
+{
+  "fixture_id": "locus:fixture:gate2-synthetic-journal",
+  "clock_start": "2026-08-13T09:00:00Z",
+  "policy_revision": 7,
+  "observation_id": "locus:observation:gate2-bill-317",
+  "evidence_id": "locus:evidence:gate2-bill-317",
+  "source_ref": "locus:source:gate2-bill-317",
+  "source_locator": "fixture://gate2/bill-317#retry-decision",
+  "synthetic_evidence": "Synthetic BILL-317 note: keep exponential retry backoff and resume the webhook fixture update.",
+  "episode_id": "locus:episode:gate2-bill-317",
+  "memory_id": "locus:memory:gate2-bill-317",
+  "relation_id": "locus:relation:gate2-memory-derived-from-episode",
+  "policy_record_id": "locus:policy_record:gate2-007",
+  "feedback_id": "locus:feedback:gate2-001",
+  "delivery_id": "locus:delivery:gate2-001"
+}

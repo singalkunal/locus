@@ -1,0 +1,59 @@
+{
+  "$id": "https://locus.local/contracts/v1/derived_generation.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "extractor_model": {
+      "title": "Extractor Model",
+      "type": "string"
+    },
+    "extractor_provider": {
+      "title": "Extractor Provider",
+      "type": "string"
+    },
+    "generation_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Generation Id",
+      "type": "string"
+    },
+    "normalizer_version": {
+      "title": "Normalizer Version",
+      "type": "string"
+    },
+    "schema_version": {
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "source_seq_end": {
+      "title": "Source Seq End",
+      "type": "integer"
+    },
+    "source_seq_start": {
+      "title": "Source Seq Start",
+      "type": "integer"
+    },
+    "state": {
+      "enum": [
+        "building",
+        "validating",
+        "active",
+        "retired",
+        "failed"
+      ],
+      "title": "State",
+      "type": "string"
+    }
+  },
+  "required": [
+    "generation_id",
+    "schema_version",
+    "normalizer_version",
+    "extractor_provider",
+    "extractor_model",
+    "source_seq_start",
+    "source_seq_end",
+    "state"
+  ],
+  "title": "DerivedGeneration",
+  "type": "object"
+}

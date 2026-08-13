@@ -1,0 +1,40 @@
+{
+  "$id": "https://locus.local/contracts/v2/expansion_request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "additional_token_budget": {
+      "maximum": 4000,
+      "minimum": 1,
+      "title": "Additional Token Budget",
+      "type": "integer"
+    },
+    "reason": {
+      "minLength": 1,
+      "title": "Reason",
+      "type": "string"
+    },
+    "request_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "requested_memory_ids": {
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "maxItems": 6,
+      "title": "Requested Memory Ids",
+      "type": "array"
+    }
+  },
+  "required": [
+    "request_id",
+    "additional_token_budget",
+    "requested_memory_ids",
+    "reason"
+  ],
+  "title": "ExpansionRequest",
+  "type": "object"
+}

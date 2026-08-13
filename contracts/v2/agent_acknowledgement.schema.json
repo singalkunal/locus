@@ -1,0 +1,32 @@
+{
+  "$id": "https://locus.local/contracts/v2/agent_acknowledgement.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "outcome": {
+      "enum": [
+        "accepted",
+        "rejected"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    },
+    "serialized_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Serialized Hash",
+      "type": "string"
+    },
+    "turn_ref": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Turn Ref",
+      "type": "string"
+    }
+  },
+  "required": [
+    "turn_ref",
+    "serialized_hash",
+    "outcome"
+  ],
+  "title": "AgentAcknowledgement",
+  "type": "object"
+}

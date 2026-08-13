@@ -1,0 +1,177 @@
+{
+  "$defs": {
+    "ActorOrigin": {
+      "enum": [
+        "user",
+        "source",
+        "acquisition",
+        "agent",
+        "model",
+        "system"
+      ],
+      "title": "ActorOrigin",
+      "type": "string"
+    },
+    "AuthenticatedRole": {
+      "enum": [
+        "ordinary_client",
+        "acquisition_producer",
+        "confirmation_principal",
+        "maintainer",
+        "system_worker"
+      ],
+      "title": "AuthenticatedRole",
+      "type": "string"
+    },
+    "AuthorityClass": {
+      "enum": [
+        "observation",
+        "user_statement",
+        "user_instruction",
+        "source_statement",
+        "agent_report",
+        "model_hypothesis"
+      ],
+      "title": "AuthorityClass",
+      "type": "string"
+    }
+  },
+  "$id": "https://locus.local/contracts/v2/journal_event.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "actor_origin": {
+      "$ref": "#/$defs/ActorOrigin"
+    },
+    "actor_role": {
+      "$ref": "#/$defs/AuthenticatedRole"
+    },
+    "authority_class": {
+      "$ref": "#/$defs/AuthorityClass"
+    },
+    "correction_epoch": {
+      "minimum": 0,
+      "title": "Correction Epoch",
+      "type": "integer"
+    },
+    "deletion_epoch": {
+      "minimum": 0,
+      "title": "Deletion Epoch",
+      "type": "integer"
+    },
+    "event_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Event Id",
+      "type": "string"
+    },
+    "event_type": {
+      "enum": [
+        "ObservationAdmitted",
+        "EpisodeGrounded",
+        "MemoryPromoted",
+        "UserCorrected",
+        "MemoryForgotten",
+        "DeletionRequested",
+        "DeletionCompleted",
+        "OutcomeAccepted",
+        "PolicyChanged",
+        "RetentionChanged",
+        "ContextCompiled",
+        "DeliveryAttempted",
+        "DeliveryFinalized",
+        "HostedEgressAttempted",
+        "HostedEgressFinalized",
+        "ProjectionRequested",
+        "ProjectionPromoted",
+        "ProjectionRetired",
+        "ReflectionPolicyVersioned",
+        "ReflectionRunStarted",
+        "ReflectionRunCompleted",
+        "ReflectionRunCancelled",
+        "ReflectionBriefQueued",
+        "ReflectionBriefPresented",
+        "ReflectionFeedbackRecorded"
+      ],
+      "title": "Event Type",
+      "type": "string"
+    },
+    "evidence_refs": {
+      "default": [],
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "title": "Evidence Refs",
+      "type": "array"
+    },
+    "idempotency_key": {
+      "minLength": 1,
+      "title": "Idempotency Key",
+      "type": "string"
+    },
+    "occurred_at": {
+      "format": "date-time",
+      "title": "Occurred At",
+      "type": "string"
+    },
+    "payload_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Payload Hash",
+      "type": "string"
+    },
+    "payload_ref": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Payload Ref",
+      "type": "string"
+    },
+    "policy_revision": {
+      "minimum": 1,
+      "title": "Policy Revision",
+      "type": "integer"
+    },
+    "recorded_at": {
+      "format": "date-time",
+      "title": "Recorded At",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "v2",
+      "default": "v2",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "seq": {
+      "minimum": 1,
+      "title": "Seq",
+      "type": "integer"
+    },
+    "subject_ids": {
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Subject Ids",
+      "type": "array"
+    }
+  },
+  "required": [
+    "seq",
+    "event_id",
+    "event_type",
+    "occurred_at",
+    "recorded_at",
+    "actor_origin",
+    "actor_role",
+    "subject_ids",
+    "idempotency_key",
+    "authority_class",
+    "payload_ref",
+    "payload_hash",
+    "correction_epoch",
+    "deletion_epoch",
+    "policy_revision"
+  ],
+  "title": "JournalEvent",
+  "type": "object"
+}

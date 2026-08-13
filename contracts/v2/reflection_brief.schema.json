@@ -1,0 +1,231 @@
+{
+  "$defs": {
+    "ReflectionBriefItem": {
+      "additionalProperties": false,
+      "properties": {
+        "assertion_origin": {
+          "const": "model",
+          "default": "model",
+          "title": "Assertion Origin",
+          "type": "string"
+        },
+        "authority_class": {
+          "const": "model_hypothesis",
+          "default": "model_hypothesis",
+          "title": "Authority Class",
+          "type": "string"
+        },
+        "candidate_or_relation_refs": {
+          "items": {
+            "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Candidate Or Relation Refs",
+          "type": "array"
+        },
+        "citations": {
+          "items": {
+            "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Citations",
+          "type": "array"
+        },
+        "dedupe_key": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Dedupe Key",
+          "type": "string"
+        },
+        "evidence_reason_codes": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Reason Codes",
+          "type": "array"
+        },
+        "grounding_state": {
+          "const": "hypothesis",
+          "default": "hypothesis",
+          "title": "Grounding State",
+          "type": "string"
+        },
+        "item_id": {
+          "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+          "title": "Item Id",
+          "type": "string"
+        },
+        "matched_user_rule_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Matched User Rule Ids",
+          "type": "array"
+        },
+        "needs_review": {
+          "minLength": 1,
+          "title": "Needs Review",
+          "type": "string"
+        },
+        "output_kind": {
+          "enum": [
+            "unfinished_work",
+            "contradictions",
+            "connections",
+            "summaries"
+          ],
+          "title": "Output Kind",
+          "type": "string"
+        },
+        "surfaced_or_changed": {
+          "enum": [
+            "surfaced",
+            "changed"
+          ],
+          "title": "Surfaced Or Changed",
+          "type": "string"
+        },
+        "uncertainties": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Uncertainties",
+          "type": "array"
+        }
+      },
+      "required": [
+        "item_id",
+        "output_kind",
+        "candidate_or_relation_refs",
+        "surfaced_or_changed",
+        "matched_user_rule_ids",
+        "evidence_reason_codes",
+        "citations",
+        "uncertainties",
+        "needs_review",
+        "dedupe_key"
+      ],
+      "title": "ReflectionBriefItem",
+      "type": "object"
+    }
+  },
+  "$id": "https://locus.local/contracts/v2/reflection_brief.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "brief_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Brief Id",
+      "type": "string"
+    },
+    "cooldown_until": {
+      "format": "date-time",
+      "title": "Cooldown Until",
+      "type": "string"
+    },
+    "dedupe_keys": {
+      "items": {
+        "pattern": "^sha256:[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "maxItems": 5,
+      "minItems": 1,
+      "title": "Dedupe Keys",
+      "type": "array"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/ReflectionBriefItem"
+      },
+      "maxItems": 5,
+      "minItems": 1,
+      "title": "Items",
+      "type": "array"
+    },
+    "materiality_decision": {
+      "const": "material",
+      "title": "Materiality Decision",
+      "type": "string"
+    },
+    "policy_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Policy Hash",
+      "type": "string"
+    },
+    "policy_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Policy Id",
+      "type": "string"
+    },
+    "policy_version": {
+      "minimum": 1,
+      "title": "Policy Version",
+      "type": "integer"
+    },
+    "presentation_receipt_id": {
+      "anyOf": [
+        {
+          "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Presentation Receipt Id"
+    },
+    "presented_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Presented At"
+    },
+    "queued_at": {
+      "format": "date-time",
+      "title": "Queued At",
+      "type": "string"
+    },
+    "run_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "serialized_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Serialized Hash",
+      "type": "string"
+    },
+    "summary": {
+      "minLength": 1,
+      "title": "Summary",
+      "type": "string"
+    }
+  },
+  "required": [
+    "brief_id",
+    "run_id",
+    "policy_id",
+    "policy_version",
+    "policy_hash",
+    "serialized_hash",
+    "summary",
+    "items",
+    "materiality_decision",
+    "dedupe_keys",
+    "cooldown_until",
+    "queued_at"
+  ],
+  "title": "ReflectionBrief",
+  "type": "object"
+}

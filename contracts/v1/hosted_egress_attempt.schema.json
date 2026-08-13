@@ -1,0 +1,59 @@
+{
+  "$id": "https://locus.local/contracts/v1/hosted_egress_attempt.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "approved_item_ids": {
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "title": "Approved Item Ids",
+      "type": "array"
+    },
+    "attempted_at": {
+      "format": "date-time",
+      "title": "Attempted At",
+      "type": "string"
+    },
+    "egress_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Egress Id",
+      "type": "string"
+    },
+    "observed_correction_epoch": {
+      "title": "Observed Correction Epoch",
+      "type": "integer"
+    },
+    "observed_deletion_epoch": {
+      "title": "Observed Deletion Epoch",
+      "type": "integer"
+    },
+    "policy_revision": {
+      "title": "Policy Revision",
+      "type": "integer"
+    },
+    "serialized_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Serialized Hash",
+      "type": "string"
+    },
+    "state": {
+      "const": "indeterminate",
+      "default": "indeterminate",
+      "title": "State",
+      "type": "string"
+    }
+  },
+  "required": [
+    "egress_id",
+    "attempted_at",
+    "serialized_hash",
+    "approved_item_ids",
+    "policy_revision",
+    "observed_correction_epoch",
+    "observed_deletion_epoch"
+  ],
+  "title": "HostedEgressAttempt",
+  "type": "object"
+}

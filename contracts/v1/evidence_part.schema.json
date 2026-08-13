@@ -1,0 +1,165 @@
+{
+  "$defs": {
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "author_origin": {
+          "enum": [
+            "user",
+            "named_source",
+            "application",
+            "agent",
+            "model"
+          ],
+          "title": "Author Origin",
+          "type": "string"
+        },
+        "evidence_id": {
+          "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "generation_id": {
+          "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+          "title": "Generation Id",
+          "type": "string"
+        },
+        "observation_id": {
+          "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+          "title": "Observation Id",
+          "type": "string"
+        },
+        "obtained_by": {
+          "enum": [
+            "selection",
+            "accessibility",
+            "app_api",
+            "screen_crop",
+            "ocr",
+            "transcript"
+          ],
+          "title": "Obtained By",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceLocator"
+        },
+        "status": {
+          "enum": [
+            "current",
+            "historical",
+            "disputed",
+            "inferred",
+            "forgotten",
+            "deleted"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "transformation_chain": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Transformation Chain",
+          "type": "array"
+        }
+      },
+      "required": [
+        "observation_id",
+        "evidence_id",
+        "source",
+        "author_origin",
+        "obtained_by",
+        "transformation_chain",
+        "generation_id",
+        "status"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "SourceLocator": {
+      "additionalProperties": false,
+      "properties": {
+        "application": {
+          "title": "Application",
+          "type": "string"
+        },
+        "document": {
+          "title": "Document",
+          "type": "string"
+        },
+        "locator": {
+          "title": "Locator",
+          "type": "string"
+        },
+        "occurred_at": {
+          "format": "date-time",
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "source_ref": {
+          "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+          "title": "Source Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_ref",
+        "application",
+        "document",
+        "locator",
+        "occurred_at"
+      ],
+      "title": "SourceLocator",
+      "type": "object"
+    }
+  },
+  "$id": "https://locus.local/contracts/v1/evidence_part.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "content": {
+      "title": "Content",
+      "type": "string"
+    },
+    "evidence_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Evidence Id",
+      "type": "string"
+    },
+    "integrity_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Integrity Hash",
+      "type": "string"
+    },
+    "modality": {
+      "enum": [
+        "workspace_event",
+        "screen_checkpoint",
+        "selected_text",
+        "ax_text",
+        "transcript",
+        "ocr",
+        "image_crop",
+        "user_text",
+        "user_speech",
+        "gesture",
+        "agent_result"
+      ],
+      "title": "Modality",
+      "type": "string"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    }
+  },
+  "required": [
+    "evidence_id",
+    "modality",
+    "content",
+    "integrity_hash",
+    "provenance"
+  ],
+  "title": "EvidencePart",
+  "type": "object"
+}

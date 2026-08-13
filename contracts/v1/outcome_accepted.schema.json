@@ -1,0 +1,55 @@
+{
+  "$id": "https://locus.local/contracts/v1/outcome_accepted.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "acceptance_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Acceptance Id",
+      "type": "string"
+    },
+    "accepted_at": {
+      "format": "date-time",
+      "title": "Accepted At",
+      "type": "string"
+    },
+    "actor": {
+      "const": "confirmation_principal",
+      "title": "Actor",
+      "type": "string"
+    },
+    "actor_principal_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Actor Principal Id",
+      "type": "string"
+    },
+    "evidence_refs": {
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "title": "Evidence Refs",
+      "type": "array"
+    },
+    "idempotency_key": {
+      "title": "Idempotency Key",
+      "type": "string"
+    },
+    "target_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Target Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "acceptance_id",
+    "target_id",
+    "evidence_refs",
+    "accepted_at",
+    "actor",
+    "actor_principal_id",
+    "idempotency_key"
+  ],
+  "title": "OutcomeAccepted",
+  "type": "object"
+}

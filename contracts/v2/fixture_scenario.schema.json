@@ -1,0 +1,62 @@
+{
+  "$id": "https://locus.local/contracts/v2/fixture_scenario.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "allowed_source_scope": {
+      "minLength": 1,
+      "title": "Allowed Source Scope",
+      "type": "string"
+    },
+    "bill_source_ref": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Bill Source Ref",
+      "type": "string"
+    },
+    "clock_start": {
+      "format": "date-time",
+      "title": "Clock Start",
+      "type": "string"
+    },
+    "excluded_source_scope": {
+      "minLength": 1,
+      "title": "Excluded Source Scope",
+      "type": "string"
+    },
+    "expected_recall_count": {
+      "const": 100,
+      "title": "Expected Recall Count",
+      "type": "integer"
+    },
+    "normalized_clock_fields": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Normalized Clock Fields",
+      "type": "array"
+    },
+    "policy_revision": {
+      "minimum": 1,
+      "title": "Policy Revision",
+      "type": "integer"
+    },
+    "scenario_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Scenario Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "scenario_id",
+    "clock_start",
+    "policy_revision",
+    "normalized_clock_fields",
+    "bill_source_ref",
+    "excluded_source_scope",
+    "allowed_source_scope",
+    "expected_recall_count"
+  ],
+  "title": "FixtureScenario",
+  "type": "object"
+}

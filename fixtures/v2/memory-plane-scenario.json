@@ -1,0 +1,21 @@
+{
+  "allowed_source_scope": "project:locus",
+  "bill_source_ref": "locus:source:bill-317",
+  "clock_start": "2026-08-13T09:00:00Z",
+  "excluded_source_scope": "source:private-window",
+  "expected_recall_count": 100,
+  "normalized_clock_fields": [
+    "attempted_at",
+    "compiled_at",
+    "computed_at",
+    "cooldown_until",
+    "created_at",
+    "expires_at",
+    "finalized_at",
+    "occurred_at",
+    "queued_at",
+    "recorded_at"
+  ],
+  "policy_revision": 7,
+  "scenario_id": "locus:fixture_scenario:memory-plane-v2"
+}

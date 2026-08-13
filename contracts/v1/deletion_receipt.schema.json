@@ -1,0 +1,54 @@
+{
+  "$id": "https://locus.local/contracts/v1/deletion_receipt.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "backend_cleanup_pending": {
+      "title": "Backend Cleanup Pending",
+      "type": "boolean"
+    },
+    "deletion_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Deletion Id",
+      "type": "string"
+    },
+    "external_copies_known": {
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "title": "External Copies Known",
+      "type": "array"
+    },
+    "external_copies_possible": {
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "title": "External Copies Possible",
+      "type": "array"
+    },
+    "locus_complete": {
+      "title": "Locus Complete",
+      "type": "boolean"
+    },
+    "target_ids": {
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "title": "Target Ids",
+      "type": "array"
+    }
+  },
+  "required": [
+    "deletion_id",
+    "target_ids",
+    "locus_complete",
+    "backend_cleanup_pending",
+    "external_copies_known",
+    "external_copies_possible"
+  ],
+  "title": "DeletionReceipt",
+  "type": "object"
+}

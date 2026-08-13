@@ -1,0 +1,233 @@
+{
+  "$defs": {
+    "ReflectionBudget": {
+      "additionalProperties": false,
+      "properties": {
+        "depth": {
+          "enum": [
+            "light",
+            "deep"
+          ],
+          "title": "Depth",
+          "type": "string"
+        },
+        "max_edges": {
+          "maximum": 12,
+          "minimum": 0,
+          "title": "Max Edges",
+          "type": "integer"
+        },
+        "max_input_tokens": {
+          "maximum": 16000,
+          "minimum": 1,
+          "title": "Max Input Tokens",
+          "type": "integer"
+        },
+        "max_items": {
+          "maximum": 200,
+          "minimum": 1,
+          "title": "Max Items",
+          "type": "integer"
+        },
+        "max_model_calls": {
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Max Model Calls",
+          "type": "integer"
+        },
+        "max_output_items": {
+          "maximum": 8,
+          "minimum": 1,
+          "title": "Max Output Items",
+          "type": "integer"
+        },
+        "max_storage_bytes": {
+          "maximum": 2097152,
+          "minimum": 1,
+          "title": "Max Storage Bytes",
+          "type": "integer"
+        },
+        "max_wall_seconds": {
+          "maximum": 60,
+          "minimum": 1,
+          "title": "Max Wall Seconds",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "depth",
+        "max_items",
+        "max_input_tokens",
+        "max_output_items",
+        "max_model_calls",
+        "max_wall_seconds",
+        "max_edges",
+        "max_storage_bytes"
+      ],
+      "title": "ReflectionBudget",
+      "type": "object"
+    }
+  },
+  "$id": "https://locus.local/contracts/v2/reflection_run.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "budget": {
+      "$ref": "#/$defs/ReflectionBudget"
+    },
+    "correction_epoch": {
+      "minimum": 0,
+      "title": "Correction Epoch",
+      "type": "integer"
+    },
+    "deletion_epoch": {
+      "minimum": 0,
+      "title": "Deletion Epoch",
+      "type": "integer"
+    },
+    "evidence_hashes": {
+      "items": {
+        "pattern": "^sha256:[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "title": "Evidence Hashes",
+      "type": "array"
+    },
+    "evidence_ids": {
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "feedback_frontier_seq": {
+      "minimum": 0,
+      "title": "Feedback Frontier Seq",
+      "type": "integer"
+    },
+    "generator_version": {
+      "minLength": 1,
+      "title": "Generator Version",
+      "type": "string"
+    },
+    "guidance_hash": {
+      "anyOf": [
+        {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Guidance Hash"
+    },
+    "mode": {
+      "enum": [
+        "cadence_light",
+        "on_demand_light",
+        "idle_deep"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "omissions": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Omissions",
+      "type": "array"
+    },
+    "policy_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Policy Hash",
+      "type": "string"
+    },
+    "policy_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Policy Id",
+      "type": "string"
+    },
+    "policy_revision": {
+      "minimum": 1,
+      "title": "Policy Revision",
+      "type": "integer"
+    },
+    "policy_version": {
+      "minimum": 1,
+      "title": "Policy Version",
+      "type": "integer"
+    },
+    "prompt_template_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Prompt Template Hash",
+      "type": "string"
+    },
+    "prompt_template_version": {
+      "minLength": 1,
+      "title": "Prompt Template Version",
+      "type": "string"
+    },
+    "run_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "run_key": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Run Key",
+      "type": "string"
+    },
+    "source_seq_frontier": {
+      "minimum": 0,
+      "title": "Source Seq Frontier",
+      "type": "integer"
+    },
+    "state": {
+      "enum": [
+        "started",
+        "completed",
+        "cancelled",
+        "superseded",
+        "unavailable"
+      ],
+      "title": "State",
+      "type": "string"
+    },
+    "trigger": {
+      "enum": [
+        "cadence",
+        "explicit_request",
+        "idle_eligible"
+      ],
+      "title": "Trigger",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id",
+    "mode",
+    "trigger",
+    "state",
+    "policy_id",
+    "policy_version",
+    "policy_hash",
+    "feedback_frontier_seq",
+    "evidence_ids",
+    "evidence_hashes",
+    "source_seq_frontier",
+    "prompt_template_version",
+    "prompt_template_hash",
+    "generator_version",
+    "budget",
+    "policy_revision",
+    "correction_epoch",
+    "deletion_epoch",
+    "run_key"
+  ],
+  "title": "ReflectionRun",
+  "type": "object"
+}

@@ -1,0 +1,82 @@
+{
+  "$id": "https://locus.local/contracts/v1/hosted_egress_request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "approved_data_classes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Approved Data Classes",
+      "type": "array"
+    },
+    "approved_item_ids": {
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "title": "Approved Item Ids",
+      "type": "array"
+    },
+    "destination": {
+      "title": "Destination",
+      "type": "string"
+    },
+    "egress_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Egress Id",
+      "type": "string"
+    },
+    "model": {
+      "title": "Model",
+      "type": "string"
+    },
+    "observed_correction_epoch": {
+      "title": "Observed Correction Epoch",
+      "type": "integer"
+    },
+    "observed_deletion_epoch": {
+      "title": "Observed Deletion Epoch",
+      "type": "integer"
+    },
+    "payload_byte_count": {
+      "exclusiveMinimum": 0,
+      "title": "Payload Byte Count",
+      "type": "integer"
+    },
+    "policy_decision_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Policy Decision Id",
+      "type": "string"
+    },
+    "policy_revision": {
+      "title": "Policy Revision",
+      "type": "integer"
+    },
+    "provider": {
+      "title": "Provider",
+      "type": "string"
+    },
+    "serialized_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Serialized Hash",
+      "type": "string"
+    }
+  },
+  "required": [
+    "egress_id",
+    "provider",
+    "model",
+    "destination",
+    "approved_item_ids",
+    "approved_data_classes",
+    "serialized_hash",
+    "payload_byte_count",
+    "policy_decision_id",
+    "policy_revision",
+    "observed_correction_epoch",
+    "observed_deletion_epoch"
+  ],
+  "title": "HostedEgressRequest",
+  "type": "object"
+}

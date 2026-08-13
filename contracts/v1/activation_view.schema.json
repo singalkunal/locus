@@ -1,0 +1,67 @@
+{
+  "$id": "https://locus.local/contracts/v1/activation_view.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "band": {
+      "enum": [
+        "cold",
+        "warm",
+        "hot"
+      ],
+      "title": "Band",
+      "type": "string"
+    },
+    "computed_at": {
+      "format": "date-time",
+      "title": "Computed At",
+      "type": "string"
+    },
+    "expires_at": {
+      "format": "date-time",
+      "title": "Expires At",
+      "type": "string"
+    },
+    "memory_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Memory Id",
+      "type": "string"
+    },
+    "query_or_session_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Query Or Session Id",
+      "type": "string"
+    },
+    "ranking_adjustment": {
+      "const": 0,
+      "default": 0,
+      "title": "Ranking Adjustment",
+      "type": "integer"
+    },
+    "reason_codes": {
+      "items": {
+        "enum": [
+          "query_match",
+          "source_match",
+          "recency",
+          "explicit_pin",
+          "outcome_accepted",
+          "bounded_accepted_outcome_frequency"
+        ],
+        "type": "string"
+      },
+      "title": "Reason Codes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "memory_id",
+    "query_or_session_id",
+    "band",
+    "computed_at",
+    "expires_at",
+    "reason_codes"
+  ],
+  "title": "ActivationView",
+  "type": "object"
+}

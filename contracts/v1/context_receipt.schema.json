@@ -1,0 +1,164 @@
+{
+  "$defs": {
+    "IncludedItem": {
+      "additionalProperties": false,
+      "properties": {
+        "disclosure_form": {
+          "title": "Disclosure Form",
+          "type": "string"
+        },
+        "item_id": {
+          "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+          "title": "Item Id",
+          "type": "string"
+        },
+        "provenance_class": {
+          "title": "Provenance Class",
+          "type": "string"
+        }
+      },
+      "required": [
+        "item_id",
+        "provenance_class",
+        "disclosure_form"
+      ],
+      "title": "IncludedItem",
+      "type": "object"
+    },
+    "Operation": {
+      "enum": [
+        "admit",
+        "current_context",
+        "recall",
+        "inspect",
+        "propose_save",
+        "propose_correction",
+        "propose_delete",
+        "commit_proposal",
+        "evaluate_policy",
+        "issue_grant",
+        "revoke_grant",
+        "rebuild",
+        "health",
+        "get_context_receipt",
+        "list_delivery_receipts"
+      ],
+      "title": "Operation",
+      "type": "string"
+    }
+  },
+  "$id": "https://locus.local/contracts/v1/context_receipt.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "action_preview": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Action Preview"
+    },
+    "bundle_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Bundle Id",
+      "type": "string"
+    },
+    "client_id": {
+      "title": "Client Id",
+      "type": "string"
+    },
+    "compiled_at": {
+      "format": "date-time",
+      "title": "Compiled At",
+      "type": "string"
+    },
+    "context_receipt_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Context Receipt Id",
+      "type": "string"
+    },
+    "destination": {
+      "title": "Destination",
+      "type": "string"
+    },
+    "expires_at": {
+      "format": "date-time",
+      "title": "Expires At",
+      "type": "string"
+    },
+    "grant_id": {
+      "anyOf": [
+        {
+          "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Grant Id"
+    },
+    "included_item_ids": {
+      "items": {
+        "$ref": "#/$defs/IncludedItem"
+      },
+      "title": "Included Item Ids",
+      "type": "array"
+    },
+    "omissions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Omissions",
+      "type": "array"
+    },
+    "operation": {
+      "$ref": "#/$defs/Operation"
+    },
+    "policy_decision_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Policy Decision Id",
+      "type": "string"
+    },
+    "redactions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Redactions",
+      "type": "array"
+    },
+    "request_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "serialized_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Serialized Hash",
+      "type": "string"
+    }
+  },
+  "required": [
+    "context_receipt_id",
+    "bundle_id",
+    "compiled_at",
+    "expires_at",
+    "operation",
+    "request_id",
+    "client_id",
+    "destination",
+    "policy_decision_id",
+    "included_item_ids",
+    "redactions",
+    "omissions",
+    "serialized_hash"
+  ],
+  "title": "ContextReceipt",
+  "type": "object"
+}

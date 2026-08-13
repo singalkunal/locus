@@ -1,0 +1,223 @@
+{
+  "$defs": {
+    "AuthorityClass": {
+      "enum": [
+        "observation",
+        "user_statement",
+        "user_instruction",
+        "source_statement",
+        "agent_report",
+        "model_hypothesis"
+      ],
+      "title": "AuthorityClass",
+      "type": "string"
+    }
+  },
+  "$id": "https://locus.local/contracts/v2/memory_view.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "assertion_origin": {
+      "enum": [
+        "user",
+        "source",
+        "agent",
+        "model"
+      ],
+      "title": "Assertion Origin",
+      "type": "string"
+    },
+    "authority_class": {
+      "$ref": "#/$defs/AuthorityClass"
+    },
+    "confidence_basis": {
+      "items": {
+        "enum": [
+          "source_directness",
+          "distinct_source_count",
+          "extractor_score",
+          "user_confirmation",
+          "conflict_present"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Confidence Basis",
+      "type": "array"
+    },
+    "episode_refs": {
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Episode Refs",
+      "type": "array"
+    },
+    "evidence_refs": {
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Evidence Refs",
+      "type": "array"
+    },
+    "generation_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Generation Id",
+      "type": "string"
+    },
+    "grounding_state": {
+      "enum": [
+        "entailed",
+        "user_stated",
+        "hypothesis",
+        "disputed"
+      ],
+      "title": "Grounding State",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "fact",
+        "constraint",
+        "decision",
+        "rationale",
+        "rejected_option",
+        "commitment",
+        "completion",
+        "work_state",
+        "next_action",
+        "hypothesis"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "memory_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Memory Id",
+      "type": "string"
+    },
+    "promoted_at": {
+      "format": "date-time",
+      "title": "Promoted At",
+      "type": "string"
+    },
+    "promotion_basis": {
+      "enum": [
+        "explicit_save",
+        "explicit_pin",
+        "outcome_accepted",
+        "validated_deterministic_rule"
+      ],
+      "title": "Promotion Basis",
+      "type": "string"
+    },
+    "recorded_from": {
+      "format": "date-time",
+      "title": "Recorded From",
+      "type": "string"
+    },
+    "recorded_to": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Recorded To"
+    },
+    "relation_ids": {
+      "default": [],
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "title": "Relation Ids",
+      "type": "array"
+    },
+    "source_seq": {
+      "minimum": 1,
+      "title": "Source Seq",
+      "type": "integer"
+    },
+    "statement": {
+      "minLength": 1,
+      "title": "Statement",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "current",
+        "historical",
+        "disputed",
+        "completed",
+        "rejected",
+        "forgotten",
+        "deleted"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "valid_from": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Valid From"
+    },
+    "valid_time_basis": {
+      "enum": [
+        "unknown",
+        "source_explicit",
+        "user_explicit"
+      ],
+      "title": "Valid Time Basis",
+      "type": "string"
+    },
+    "valid_to": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Valid To"
+    }
+  },
+  "required": [
+    "memory_id",
+    "statement",
+    "kind",
+    "assertion_origin",
+    "authority_class",
+    "grounding_state",
+    "status",
+    "valid_time_basis",
+    "recorded_from",
+    "evidence_refs",
+    "episode_refs",
+    "confidence_basis",
+    "promotion_basis",
+    "promoted_at",
+    "generation_id",
+    "source_seq"
+  ],
+  "title": "MemoryView",
+  "type": "object"
+}

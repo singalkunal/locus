@@ -1,0 +1,208 @@
+{
+  "$defs": {
+    "AuthorityClass": {
+      "enum": [
+        "observation",
+        "user_statement",
+        "user_instruction",
+        "source_statement",
+        "agent_report",
+        "model_hypothesis"
+      ],
+      "title": "AuthorityClass",
+      "type": "string"
+    }
+  },
+  "$id": "https://locus.local/contracts/v2/memory_promotion.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "actor_origin": {
+      "enum": [
+        "user",
+        "system"
+      ],
+      "title": "Actor Origin",
+      "type": "string"
+    },
+    "actor_principal_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Actor Principal Id",
+      "type": "string"
+    },
+    "actor_role": {
+      "enum": [
+        "confirmation_principal",
+        "system_worker"
+      ],
+      "title": "Actor Role",
+      "type": "string"
+    },
+    "assertion_origin": {
+      "enum": [
+        "user",
+        "source",
+        "agent",
+        "model"
+      ],
+      "title": "Assertion Origin",
+      "type": "string"
+    },
+    "authority_class": {
+      "$ref": "#/$defs/AuthorityClass"
+    },
+    "candidate_id": {
+      "anyOf": [
+        {
+          "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Candidate Id"
+    },
+    "deterministic_rule_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Deterministic Rule Id"
+    },
+    "episode_refs": {
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Episode Refs",
+      "type": "array"
+    },
+    "evidence_refs": {
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Evidence Refs",
+      "type": "array"
+    },
+    "exact_statement": {
+      "minLength": 1,
+      "title": "Exact Statement",
+      "type": "string"
+    },
+    "grounding_state": {
+      "enum": [
+        "entailed",
+        "user_stated",
+        "hypothesis",
+        "disputed"
+      ],
+      "title": "Grounding State",
+      "type": "string"
+    },
+    "idempotency_key": {
+      "minLength": 1,
+      "title": "Idempotency Key",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "fact",
+        "constraint",
+        "decision",
+        "rationale",
+        "rejected_option",
+        "commitment",
+        "completion",
+        "work_state",
+        "next_action",
+        "hypothesis"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "memory_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Memory Id",
+      "type": "string"
+    },
+    "promoted_at": {
+      "format": "date-time",
+      "title": "Promoted At",
+      "type": "string"
+    },
+    "promotion_basis": {
+      "enum": [
+        "explicit_save",
+        "explicit_pin",
+        "outcome_accepted",
+        "validated_deterministic_rule"
+      ],
+      "title": "Promotion Basis",
+      "type": "string"
+    },
+    "valid_from": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Valid From"
+    },
+    "valid_time_basis": {
+      "enum": [
+        "unknown",
+        "source_explicit",
+        "user_explicit"
+      ],
+      "title": "Valid Time Basis",
+      "type": "string"
+    },
+    "valid_to": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Valid To"
+    }
+  },
+  "required": [
+    "memory_id",
+    "exact_statement",
+    "kind",
+    "evidence_refs",
+    "episode_refs",
+    "assertion_origin",
+    "authority_class",
+    "grounding_state",
+    "valid_time_basis",
+    "promotion_basis",
+    "promoted_at",
+    "actor_origin",
+    "actor_role",
+    "actor_principal_id",
+    "idempotency_key"
+  ],
+  "title": "MemoryPromotion",
+  "type": "object"
+}

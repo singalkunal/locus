@@ -1,0 +1,55 @@
+{
+  "$id": "https://locus.local/contracts/v1/recall_request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "include_raw_evidence": {
+      "default": false,
+      "title": "Include Raw Evidence",
+      "type": "boolean"
+    },
+    "purpose": {
+      "enum": [
+        "answer_now",
+        "resume_work",
+        "agent_task",
+        "inspect_memory"
+      ],
+      "title": "Purpose",
+      "type": "string"
+    },
+    "query": {
+      "title": "Query",
+      "type": "string"
+    },
+    "requested_item_budget": {
+      "default": 6,
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Requested Item Budget",
+      "type": "integer"
+    },
+    "requested_token_budget": {
+      "default": 4000,
+      "maximum": 8000,
+      "minimum": 1,
+      "title": "Requested Token Budget",
+      "type": "integer"
+    },
+    "source_hints": {
+      "default": [],
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "title": "Source Hints",
+      "type": "array"
+    }
+  },
+  "required": [
+    "query",
+    "purpose"
+  ],
+  "title": "RecallRequest",
+  "type": "object"
+}

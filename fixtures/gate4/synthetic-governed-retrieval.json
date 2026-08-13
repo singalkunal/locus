@@ -1,0 +1,74 @@
+{
+  "contract_version": "v2",
+  "clock_start": "2026-06-17T09:00:00+00:00",
+  "excluded_source_ref": "locus:source:gate4-excluded",
+  "records": [
+    {
+      "slug": "bill-original",
+      "evidence_id": "locus:evidence:gate4-bill-original",
+      "observation_id": "locus:observation:gate4-bill-original",
+      "episode_id": "locus:episode:gate4-bill-original",
+      "memory_id": "locus:memory:gate4-bill-original",
+      "source_ref": "locus:source:bill-317",
+      "source_locator": "fixture://bill-317/original",
+      "evidence_text": "BILL-317 originally specified a fixed five-second retry delay.",
+      "statement": "BILL-317 uses a fixed five-second retry delay.",
+      "valid_minute": 0,
+      "relation_type": "derived_from"
+    },
+    {
+      "slug": "bill-corrected",
+      "evidence_id": "locus:evidence:gate4-bill-corrected",
+      "observation_id": "locus:observation:gate4-bill-corrected",
+      "episode_id": "locus:episode:gate4-bill-corrected",
+      "memory_id": "locus:memory:gate4-bill-corrected",
+      "source_ref": "locus:source:bill-317",
+      "source_locator": "fixture://bill-317/correction",
+      "evidence_text": "The confirmed BILL-317 correction requires exponential retry backoff.",
+      "statement": "BILL-317 uses exponential retry backoff.",
+      "valid_minute": 20,
+      "relation_type": "supersedes",
+      "relation_target": "locus:memory:gate4-bill-original"
+    },
+    {
+      "slug": "launch-tuesday",
+      "evidence_id": "locus:evidence:gate4-launch-tuesday",
+      "observation_id": "locus:observation:gate4-launch-tuesday",
+      "episode_id": "locus:episode:gate4-launch-tuesday",
+      "memory_id": "locus:memory:gate4-launch-tuesday",
+      "source_ref": "locus:source:launch-plan",
+      "source_locator": "fixture://launch/tuesday",
+      "evidence_text": "The launch plan states the launch is Tuesday.",
+      "statement": "The launch is Tuesday.",
+      "valid_minute": 30,
+      "relation_type": "derived_from"
+    },
+    {
+      "slug": "launch-wednesday",
+      "evidence_id": "locus:evidence:gate4-launch-wednesday",
+      "observation_id": "locus:observation:gate4-launch-wednesday",
+      "episode_id": "locus:episode:gate4-launch-wednesday",
+      "memory_id": "locus:memory:gate4-launch-wednesday",
+      "source_ref": "locus:source:launch-plan",
+      "source_locator": "fixture://launch/wednesday",
+      "evidence_text": "A second launch plan states the launch is Wednesday.",
+      "statement": "The launch is Wednesday.",
+      "valid_minute": 30,
+      "relation_type": "contradicts",
+      "relation_target": "locus:memory:gate4-launch-tuesday"
+    },
+    {
+      "slug": "excluded",
+      "evidence_id": "locus:evidence:gate4-excluded",
+      "observation_id": "locus:observation:gate4-excluded",
+      "episode_id": "locus:episode:gate4-excluded",
+      "memory_id": "locus:memory:gate4-excluded",
+      "source_ref": "locus:source:gate4-excluded",
+      "source_locator": "fixture://excluded/private",
+      "evidence_text": "SYNTHETIC EXCLUDED CANARY must never enter a context package.",
+      "statement": "SYNTHETIC EXCLUDED CANARY is forbidden.",
+      "valid_minute": 40,
+      "relation_type": "derived_from"
+    }
+  ]
+}

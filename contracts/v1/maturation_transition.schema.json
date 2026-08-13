@@ -1,0 +1,62 @@
+{
+  "$id": "https://locus.local/contracts/v1/maturation_transition.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "from_stage": {
+      "enum": [
+        "temporary_rolling_checkpoint",
+        "admitted_observation",
+        "grounded_episode",
+        "derived_candidate_memory"
+      ],
+      "title": "From Stage",
+      "type": "string"
+    },
+    "gate": {
+      "enum": [
+        "policy_admission",
+        "explicit_attention_session",
+        "cited_extraction",
+        "outcome_accepted"
+      ],
+      "title": "Gate",
+      "type": "string"
+    },
+    "occurred_at": {
+      "format": "date-time",
+      "title": "Occurred At",
+      "type": "string"
+    },
+    "subject_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Subject Id",
+      "type": "string"
+    },
+    "to_stage": {
+      "enum": [
+        "admitted_observation",
+        "grounded_episode",
+        "derived_candidate_memory",
+        "durable_consolidated_memory_view"
+      ],
+      "title": "To Stage",
+      "type": "string"
+    },
+    "transition_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Transition Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "transition_id",
+    "subject_id",
+    "from_stage",
+    "to_stage",
+    "gate",
+    "occurred_at"
+  ],
+  "title": "MaturationTransition",
+  "type": "object"
+}

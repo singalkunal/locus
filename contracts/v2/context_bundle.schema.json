@@ -1,0 +1,347 @@
+{
+  "$defs": {
+    "ActorOrigin": {
+      "enum": [
+        "user",
+        "source",
+        "acquisition",
+        "agent",
+        "model",
+        "system"
+      ],
+      "title": "ActorOrigin",
+      "type": "string"
+    },
+    "AuthorityClass": {
+      "enum": [
+        "observation",
+        "user_statement",
+        "user_instruction",
+        "source_statement",
+        "agent_report",
+        "model_hypothesis"
+      ],
+      "title": "AuthorityClass",
+      "type": "string"
+    },
+    "ContextEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "author_origin": {
+          "$ref": "#/$defs/ActorOrigin"
+        },
+        "authority_class": {
+          "$ref": "#/$defs/AuthorityClass"
+        },
+        "evidence_id": {
+          "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "excerpt": {
+          "minLength": 1,
+          "title": "Excerpt",
+          "type": "string"
+        },
+        "integrity_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Integrity Hash",
+          "type": "string"
+        },
+        "source_locator": {
+          "minLength": 1,
+          "title": "Source Locator",
+          "type": "string"
+        },
+        "source_ref": {
+          "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+          "title": "Source Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "excerpt",
+        "source_ref",
+        "source_locator",
+        "integrity_hash",
+        "author_origin",
+        "authority_class"
+      ],
+      "title": "ContextEvidence",
+      "type": "object"
+    },
+    "ContextMemory": {
+      "additionalProperties": false,
+      "properties": {
+        "assertion_origin": {
+          "enum": [
+            "user",
+            "source",
+            "agent",
+            "model"
+          ],
+          "title": "Assertion Origin",
+          "type": "string"
+        },
+        "authority_class": {
+          "$ref": "#/$defs/AuthorityClass"
+        },
+        "evidence_refs": {
+          "items": {
+            "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "grounding_state": {
+          "enum": [
+            "entailed",
+            "user_stated",
+            "hypothesis",
+            "disputed"
+          ],
+          "title": "Grounding State",
+          "type": "string"
+        },
+        "memory_id": {
+          "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+          "title": "Memory Id",
+          "type": "string"
+        },
+        "recorded_from": {
+          "format": "date-time",
+          "title": "Recorded From",
+          "type": "string"
+        },
+        "recorded_to": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Recorded To"
+        },
+        "statement": {
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "current",
+            "historical",
+            "disputed",
+            "completed",
+            "rejected"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid From"
+        },
+        "valid_time_basis": {
+          "enum": [
+            "unknown",
+            "source_explicit",
+            "user_explicit"
+          ],
+          "title": "Valid Time Basis",
+          "type": "string"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To"
+        },
+        "why_included": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Why Included",
+          "type": "array"
+        }
+      },
+      "required": [
+        "memory_id",
+        "statement",
+        "status",
+        "assertion_origin",
+        "authority_class",
+        "grounding_state",
+        "valid_time_basis",
+        "recorded_from",
+        "evidence_refs",
+        "why_included"
+      ],
+      "title": "ContextMemory",
+      "type": "object"
+    },
+    "CurrentContext": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_refs": {
+          "items": {
+            "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "instruction": {
+          "minLength": 1,
+          "title": "Instruction",
+          "type": "string"
+        },
+        "interaction_id": {
+          "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+          "title": "Interaction Id",
+          "type": "string"
+        },
+        "referent_ids": {
+          "items": {
+            "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Referent Ids",
+          "type": "array"
+        },
+        "token_count": {
+          "maximum": 2000,
+          "minimum": 1,
+          "title": "Token Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "interaction_id",
+        "referent_ids",
+        "evidence_refs",
+        "instruction",
+        "token_count"
+      ],
+      "title": "CurrentContext",
+      "type": "object"
+    }
+  },
+  "$id": "https://locus.local/contracts/v2/context_bundle.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "bundle_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Bundle Id",
+      "type": "string"
+    },
+    "contract_version": {
+      "const": "v2",
+      "default": "v2",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "current_context": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CurrentContext"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "effective_token_budget": {
+      "maximum": 8000,
+      "minimum": 1,
+      "title": "Effective Token Budget",
+      "type": "integer"
+    },
+    "evidence": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ContextEvidence"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "expires_at": {
+      "format": "date-time",
+      "title": "Expires At",
+      "type": "string"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "memories": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ContextMemory"
+      },
+      "maxItems": 6,
+      "title": "Memories",
+      "type": "array"
+    },
+    "omissions": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Omissions",
+      "type": "array"
+    },
+    "token_count": {
+      "maximum": 8000,
+      "minimum": 0,
+      "title": "Token Count",
+      "type": "integer"
+    },
+    "uncertainties": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Uncertainties",
+      "type": "array"
+    }
+  },
+  "required": [
+    "bundle_id",
+    "generated_at",
+    "expires_at",
+    "effective_token_budget",
+    "token_count"
+  ],
+  "title": "ContextBundle",
+  "type": "object"
+}

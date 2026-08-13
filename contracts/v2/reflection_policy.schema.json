@@ -1,0 +1,425 @@
+{
+  "$defs": {
+    "ReflectionBudget": {
+      "additionalProperties": false,
+      "properties": {
+        "depth": {
+          "enum": [
+            "light",
+            "deep"
+          ],
+          "title": "Depth",
+          "type": "string"
+        },
+        "max_edges": {
+          "maximum": 12,
+          "minimum": 0,
+          "title": "Max Edges",
+          "type": "integer"
+        },
+        "max_input_tokens": {
+          "maximum": 16000,
+          "minimum": 1,
+          "title": "Max Input Tokens",
+          "type": "integer"
+        },
+        "max_items": {
+          "maximum": 200,
+          "minimum": 1,
+          "title": "Max Items",
+          "type": "integer"
+        },
+        "max_model_calls": {
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Max Model Calls",
+          "type": "integer"
+        },
+        "max_output_items": {
+          "maximum": 8,
+          "minimum": 1,
+          "title": "Max Output Items",
+          "type": "integer"
+        },
+        "max_storage_bytes": {
+          "maximum": 2097152,
+          "minimum": 1,
+          "title": "Max Storage Bytes",
+          "type": "integer"
+        },
+        "max_wall_seconds": {
+          "maximum": 60,
+          "minimum": 1,
+          "title": "Max Wall Seconds",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "depth",
+        "max_items",
+        "max_input_tokens",
+        "max_output_items",
+        "max_model_calls",
+        "max_wall_seconds",
+        "max_edges",
+        "max_storage_bytes"
+      ],
+      "title": "ReflectionBudget",
+      "type": "object"
+    },
+    "ReflectionCadence": {
+      "additionalProperties": false,
+      "properties": {
+        "interval_minutes": {
+          "anyOf": [
+            {
+              "maximum": 10080,
+              "minimum": 15,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Interval Minutes"
+        },
+        "mode": {
+          "enum": [
+            "off",
+            "manual_only",
+            "interval"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "quiet_hours_end": {
+          "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+          "title": "Quiet Hours End",
+          "type": "string"
+        },
+        "quiet_hours_start": {
+          "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+          "title": "Quiet Hours Start",
+          "type": "string"
+        },
+        "time_zone": {
+          "minLength": 1,
+          "title": "Time Zone",
+          "type": "string"
+        }
+      },
+      "required": [
+        "mode",
+        "time_zone",
+        "quiet_hours_start",
+        "quiet_hours_end"
+      ],
+      "title": "ReflectionCadence",
+      "type": "object"
+    },
+    "ReflectionConditions": {
+      "additionalProperties": false,
+      "properties": {
+        "battery_allowed": {
+          "title": "Battery Allowed",
+          "type": "boolean"
+        },
+        "external_power_required": {
+          "title": "External Power Required",
+          "type": "boolean"
+        },
+        "minimum_idle_seconds": {
+          "maximum": 86400,
+          "minimum": 0,
+          "title": "Minimum Idle Seconds",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "minimum_idle_seconds",
+        "battery_allowed",
+        "external_power_required"
+      ],
+      "title": "ReflectionConditions",
+      "type": "object"
+    },
+    "ReflectionFeedbackLineage": {
+      "additionalProperties": false,
+      "properties": {
+        "frontier_seq": {
+          "minimum": 0,
+          "title": "Frontier Seq",
+          "type": "integer"
+        },
+        "inheritance": {
+          "enum": [
+            "inherit",
+            "reset"
+          ],
+          "title": "Inheritance",
+          "type": "string"
+        }
+      },
+      "required": [
+        "frontier_seq",
+        "inheritance"
+      ],
+      "title": "ReflectionFeedbackLineage",
+      "type": "object"
+    },
+    "ReflectionNotification": {
+      "additionalProperties": false,
+      "properties": {
+        "cooldown_minutes": {
+          "maximum": 10080,
+          "minimum": 0,
+          "title": "Cooldown Minutes",
+          "type": "integer"
+        },
+        "digest_cap_per_24_hours": {
+          "maximum": 4,
+          "minimum": 0,
+          "title": "Digest Cap Per 24 Hours",
+          "type": "integer"
+        },
+        "lock_screen_content": {
+          "const": false,
+          "default": false,
+          "title": "Lock Screen Content",
+          "type": "boolean"
+        },
+        "minimum_material_items": {
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Minimum Material Items",
+          "type": "integer"
+        },
+        "style": {
+          "enum": [
+            "off",
+            "count_only",
+            "concise"
+          ],
+          "title": "Style",
+          "type": "string"
+        }
+      },
+      "required": [
+        "style",
+        "minimum_material_items",
+        "cooldown_minutes",
+        "digest_cap_per_24_hours"
+      ],
+      "title": "ReflectionNotification",
+      "type": "object"
+    },
+    "ReflectionScope": {
+      "additionalProperties": false,
+      "properties": {
+        "emphasize_project_ids": {
+          "default": [],
+          "items": {
+            "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+            "type": "string"
+          },
+          "title": "Emphasize Project Ids",
+          "type": "array"
+        },
+        "emphasize_source_scopes": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Emphasize Source Scopes",
+          "type": "array"
+        },
+        "emphasize_topic_ids": {
+          "default": [],
+          "items": {
+            "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+            "type": "string"
+          },
+          "title": "Emphasize Topic Ids",
+          "type": "array"
+        },
+        "emphasize_topic_labels": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Emphasize Topic Labels",
+          "type": "array"
+        },
+        "exclude_project_ids": {
+          "default": [],
+          "items": {
+            "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+            "type": "string"
+          },
+          "title": "Exclude Project Ids",
+          "type": "array"
+        },
+        "exclude_source_scopes": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Exclude Source Scopes",
+          "type": "array"
+        },
+        "exclude_topic_ids": {
+          "default": [],
+          "items": {
+            "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+            "type": "string"
+          },
+          "title": "Exclude Topic Ids",
+          "type": "array"
+        },
+        "exclude_topic_labels": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Exclude Topic Labels",
+          "type": "array"
+        }
+      },
+      "title": "ReflectionScope",
+      "type": "object"
+    }
+  },
+  "$id": "https://locus.local/contracts/v2/reflection_policy.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "actor": {
+      "const": "user_confirmation",
+      "title": "Actor",
+      "type": "string"
+    },
+    "actor_principal_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Actor Principal Id",
+      "type": "string"
+    },
+    "budget": {
+      "$ref": "#/$defs/ReflectionBudget"
+    },
+    "cadence": {
+      "$ref": "#/$defs/ReflectionCadence"
+    },
+    "conditions": {
+      "$ref": "#/$defs/ReflectionConditions"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "desired_outputs": {
+      "items": {
+        "enum": [
+          "unfinished_work",
+          "contradictions",
+          "connections",
+          "summaries"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Desired Outputs",
+      "type": "array"
+    },
+    "feedback_lineage": {
+      "$ref": "#/$defs/ReflectionFeedbackLineage"
+    },
+    "guidance": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Guidance"
+    },
+    "guidance_hash": {
+      "anyOf": [
+        {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Guidance Hash"
+    },
+    "notification": {
+      "$ref": "#/$defs/ReflectionNotification"
+    },
+    "policy_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Policy Hash",
+      "type": "string"
+    },
+    "policy_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Policy Id",
+      "type": "string"
+    },
+    "scope": {
+      "$ref": "#/$defs/ReflectionScope"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "active",
+        "retired"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "supersedes_version": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Supersedes Version"
+    },
+    "version": {
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "policy_id",
+    "version",
+    "status",
+    "created_at",
+    "actor",
+    "actor_principal_id",
+    "policy_hash",
+    "cadence",
+    "conditions",
+    "budget",
+    "scope",
+    "desired_outputs",
+    "notification",
+    "feedback_lineage"
+  ],
+  "title": "ReflectionPolicy",
+  "type": "object"
+}

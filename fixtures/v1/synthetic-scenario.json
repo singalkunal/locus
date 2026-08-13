@@ -1,0 +1,15 @@
+{
+  "admitted_source_ref": "locus:source:allowed-001",
+  "clients": [
+    "locus_app",
+    "codex",
+    "claude_code",
+    "cursor",
+    "hermes"
+  ],
+  "clock_start": "2026-08-13T00:00:00Z",
+  "excluded_source_ref": "locus:source:excluded-001",
+  "expected_context_budget": 4000,
+  "expected_envelope_budget": 2000,
+  "scenario_id": "locus:scenario:phase1-v1"
+}

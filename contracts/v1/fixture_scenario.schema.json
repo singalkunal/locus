@@ -1,0 +1,62 @@
+{
+  "$id": "https://locus.local/contracts/v1/fixture_scenario.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "admitted_source_ref": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Admitted Source Ref",
+      "type": "string"
+    },
+    "clients": {
+      "items": {
+        "enum": [
+          "locus_app",
+          "codex",
+          "claude_code",
+          "cursor",
+          "hermes"
+        ],
+        "type": "string"
+      },
+      "title": "Clients",
+      "type": "array"
+    },
+    "clock_start": {
+      "format": "date-time",
+      "title": "Clock Start",
+      "type": "string"
+    },
+    "excluded_source_ref": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Excluded Source Ref",
+      "type": "string"
+    },
+    "expected_context_budget": {
+      "const": 4000,
+      "title": "Expected Context Budget",
+      "type": "integer"
+    },
+    "expected_envelope_budget": {
+      "const": 2000,
+      "title": "Expected Envelope Budget",
+      "type": "integer"
+    },
+    "scenario_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Scenario Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "scenario_id",
+    "clock_start",
+    "excluded_source_ref",
+    "admitted_source_ref",
+    "clients",
+    "expected_context_budget",
+    "expected_envelope_budget"
+  ],
+  "title": "FixtureScenario",
+  "type": "object"
+}

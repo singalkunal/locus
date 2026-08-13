@@ -1,0 +1,39 @@
+{
+  "$id": "https://locus.local/contracts/v2/agent_session_ref.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "destination_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Destination Id",
+      "type": "string"
+    },
+    "session_ref": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Session Ref",
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "connected",
+        "active",
+        "disconnected"
+      ],
+      "title": "State",
+      "type": "string"
+    },
+    "workspace_ref": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Workspace Ref",
+      "type": "string"
+    }
+  },
+  "required": [
+    "session_ref",
+    "destination_id",
+    "workspace_ref",
+    "state"
+  ],
+  "title": "AgentSessionRef",
+  "type": "object"
+}

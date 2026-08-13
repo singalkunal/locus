@@ -1,0 +1,116 @@
+{
+  "$defs": {
+    "OperationV2": {
+      "enum": [
+        "admit",
+        "current_context",
+        "recall",
+        "inspect",
+        "propose_save",
+        "propose_correction",
+        "propose_delete",
+        "commit_proposal",
+        "evaluate_policy",
+        "issue_grant",
+        "revoke_grant",
+        "rebuild",
+        "health",
+        "get_context_receipt",
+        "list_delivery_receipts",
+        "get_reflection_policy",
+        "propose_reflection_policy",
+        "run_reflection",
+        "list_reflection_briefs",
+        "record_reflection_feedback"
+      ],
+      "title": "OperationV2",
+      "type": "string"
+    },
+    "WirePayloadValue": {
+      "anyOf": [
+        {
+          "type": [
+            "string",
+            "number",
+            "integer",
+            "boolean",
+            "null"
+          ]
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/WirePayloadValue"
+          },
+          "type": "array"
+        },
+        {
+          "additionalProperties": {
+            "$ref": "#/$defs/WirePayloadValue"
+          },
+          "propertyNames": {
+            "not": {
+              "enum": [
+                "allowed_scopes",
+                "authenticated_role",
+                "capability_token",
+                "capability_token_ref",
+                "client_id",
+                "effective_scopes",
+                "principal_id",
+                "transport_session_ref"
+              ]
+            }
+          },
+          "type": "object"
+        }
+      ]
+    }
+  },
+  "$id": "https://locus.local/contracts/v2/wire_agent_context_request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "const": "v2",
+      "default": "v2",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "operation": {
+      "$ref": "#/$defs/OperationV2"
+    },
+    "payload": {
+      "additionalProperties": {
+        "$ref": "#/$defs/WirePayloadValue"
+      },
+      "propertyNames": {
+        "not": {
+          "enum": [
+            "allowed_scopes",
+            "authenticated_role",
+            "capability_token",
+            "capability_token_ref",
+            "client_id",
+            "effective_scopes",
+            "principal_id",
+            "transport_session_ref"
+          ]
+        }
+      },
+      "title": "Payload",
+      "type": "object"
+    },
+    "request_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Request Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "operation",
+    "request_id",
+    "payload"
+  ],
+  "title": "WireAgentContextRequest",
+  "type": "object"
+}

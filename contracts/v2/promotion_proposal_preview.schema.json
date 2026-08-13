@@ -1,0 +1,123 @@
+{
+  "$id": "https://locus.local/contracts/v2/promotion_proposal_preview.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "destination": {
+      "const": "local_memory",
+      "title": "Destination",
+      "type": "string"
+    },
+    "evidence_refs": {
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Evidence Refs",
+      "type": "array"
+    },
+    "exact_statement": {
+      "minLength": 1,
+      "title": "Exact Statement",
+      "type": "string"
+    },
+    "expires_at": {
+      "format": "date-time",
+      "title": "Expires At",
+      "type": "string"
+    },
+    "grantee_principal_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Grantee Principal Id",
+      "type": "string"
+    },
+    "observed_correction_epoch": {
+      "minimum": 0,
+      "title": "Observed Correction Epoch",
+      "type": "integer"
+    },
+    "observed_deletion_epoch": {
+      "minimum": 0,
+      "title": "Observed Deletion Epoch",
+      "type": "integer"
+    },
+    "policy_decision_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Policy Decision Id",
+      "type": "string"
+    },
+    "policy_revision": {
+      "minimum": 1,
+      "title": "Policy Revision",
+      "type": "integer"
+    },
+    "proposal_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Proposal Hash",
+      "type": "string"
+    },
+    "proposal_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Proposal Id",
+      "type": "string"
+    },
+    "proposing_client_id": {
+      "minLength": 1,
+      "title": "Proposing Client Id",
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "pending",
+        "committed",
+        "expired",
+        "superseded",
+        "rejected"
+      ],
+      "title": "State",
+      "type": "string"
+    },
+    "target_candidate_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Target Candidate Id",
+      "type": "string"
+    },
+    "visible_effect": {
+      "minLength": 1,
+      "title": "Visible Effect",
+      "type": "string"
+    },
+    "visible_target": {
+      "minLength": 1,
+      "title": "Visible Target",
+      "type": "string"
+    }
+  },
+  "required": [
+    "proposal_id",
+    "proposal_hash",
+    "created_at",
+    "expires_at",
+    "proposing_client_id",
+    "grantee_principal_id",
+    "target_candidate_id",
+    "exact_statement",
+    "evidence_refs",
+    "visible_target",
+    "visible_effect",
+    "destination",
+    "policy_decision_id",
+    "policy_revision",
+    "observed_correction_epoch",
+    "observed_deletion_epoch",
+    "state"
+  ],
+  "title": "PromotionProposalPreview",
+  "type": "object"
+}

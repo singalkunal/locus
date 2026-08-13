@@ -1,0 +1,132 @@
+{
+  "$defs": {
+    "Operation": {
+      "enum": [
+        "admit",
+        "current_context",
+        "recall",
+        "inspect",
+        "propose_save",
+        "propose_correction",
+        "propose_delete",
+        "commit_proposal",
+        "evaluate_policy",
+        "issue_grant",
+        "revoke_grant",
+        "rebuild",
+        "health",
+        "get_context_receipt",
+        "list_delivery_receipts"
+      ],
+      "title": "Operation",
+      "type": "string"
+    }
+  },
+  "$id": "https://locus.local/contracts/v1/policy_decision.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "allowed_item_ids": {
+      "default": [],
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "title": "Allowed Item Ids",
+      "type": "array"
+    },
+    "data_classes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Data Classes",
+      "type": "array"
+    },
+    "destination": {
+      "title": "Destination",
+      "type": "string"
+    },
+    "evaluated_at": {
+      "format": "date-time",
+      "title": "Evaluated At",
+      "type": "string"
+    },
+    "operation": {
+      "$ref": "#/$defs/Operation"
+    },
+    "policy_decision_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Policy Decision Id",
+      "type": "string"
+    },
+    "policy_revision": {
+      "minimum": 1,
+      "title": "Policy Revision",
+      "type": "integer"
+    },
+    "principal_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Principal Id",
+      "type": "string"
+    },
+    "redactions": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Redactions",
+      "type": "array"
+    },
+    "required_capability": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Required Capability"
+    },
+    "required_grant_kind": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Required Grant Kind"
+    },
+    "source_scope": {
+      "title": "Source Scope",
+      "type": "string"
+    },
+    "verdict": {
+      "enum": [
+        "allow",
+        "deny",
+        "redact",
+        "require_confirmation"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    }
+  },
+  "required": [
+    "policy_decision_id",
+    "policy_revision",
+    "evaluated_at",
+    "operation",
+    "principal_id",
+    "source_scope",
+    "destination",
+    "data_classes",
+    "verdict"
+  ],
+  "title": "PolicyDecision",
+  "type": "object"
+}

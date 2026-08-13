@@ -1,0 +1,138 @@
+{
+  "$id": "https://locus.local/contracts/v1/delivery_attempt.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "attempted_at": {
+      "format": "date-time",
+      "title": "Attempted At",
+      "type": "string"
+    },
+    "bundle_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Bundle Id",
+      "type": "string"
+    },
+    "client_id": {
+      "enum": [
+        "locus_app",
+        "codex",
+        "claude_code",
+        "cursor",
+        "hermes"
+      ],
+      "title": "Client Id",
+      "type": "string"
+    },
+    "client_persistence": {
+      "enum": [
+        "none_reported",
+        "expected",
+        "unknown"
+      ],
+      "title": "Client Persistence",
+      "type": "string"
+    },
+    "client_session_ref": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Client Session Ref"
+    },
+    "context_receipt_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Context Receipt Id",
+      "type": "string"
+    },
+    "deletion_connector": {
+      "enum": [
+        "none",
+        "preview_only",
+        "supported"
+      ],
+      "title": "Deletion Connector",
+      "type": "string"
+    },
+    "delivered_item_ids": {
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "title": "Delivered Item Ids",
+      "type": "array"
+    },
+    "delivery_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Delivery Id",
+      "type": "string"
+    },
+    "initial_state": {
+      "const": "indeterminate",
+      "default": "indeterminate",
+      "title": "Initial State",
+      "type": "string"
+    },
+    "observed_correction_epoch": {
+      "title": "Observed Correction Epoch",
+      "type": "integer"
+    },
+    "observed_deletion_epoch": {
+      "title": "Observed Deletion Epoch",
+      "type": "integer"
+    },
+    "policy_decision_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Policy Decision Id",
+      "type": "string"
+    },
+    "policy_revision": {
+      "title": "Policy Revision",
+      "type": "integer"
+    },
+    "serialized_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Serialized Hash",
+      "type": "string"
+    },
+    "transport": {
+      "enum": [
+        "native_ipc",
+        "mcp_stdio",
+        "mcp_http",
+        "other_local"
+      ],
+      "title": "Transport",
+      "type": "string"
+    },
+    "transport_session_ref": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Transport Session Ref",
+      "type": "string"
+    }
+  },
+  "required": [
+    "delivery_id",
+    "bundle_id",
+    "context_receipt_id",
+    "attempted_at",
+    "client_id",
+    "transport",
+    "transport_session_ref",
+    "delivered_item_ids",
+    "serialized_hash",
+    "policy_decision_id",
+    "policy_revision",
+    "observed_correction_epoch",
+    "observed_deletion_epoch",
+    "client_persistence",
+    "deletion_connector"
+  ],
+  "title": "DeliveryAttempt",
+  "type": "object"
+}

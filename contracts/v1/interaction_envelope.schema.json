@@ -1,0 +1,239 @@
+{
+  "$defs": {
+    "Referent": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ids": {
+          "items": {
+            "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "locator": {
+          "title": "Locator",
+          "type": "string"
+        },
+        "referent_id": {
+          "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+          "title": "Referent Id",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceLocator"
+        },
+        "state": {
+          "enum": [
+            "resolving",
+            "resolved",
+            "ambiguous",
+            "stale",
+            "deleted"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "referent_id",
+        "source",
+        "locator",
+        "evidence_ids",
+        "state"
+      ],
+      "title": "Referent",
+      "type": "object"
+    },
+    "ReferentGraph": {
+      "additionalProperties": false,
+      "properties": {
+        "graph_id": {
+          "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+          "title": "Graph Id",
+          "type": "string"
+        },
+        "referents": {
+          "items": {
+            "$ref": "#/$defs/Referent"
+          },
+          "title": "Referents",
+          "type": "array"
+        },
+        "relations": {
+          "items": {
+            "$ref": "#/$defs/ReferentRelation"
+          },
+          "title": "Relations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "graph_id",
+        "referents",
+        "relations"
+      ],
+      "title": "ReferentGraph",
+      "type": "object"
+    },
+    "ReferentRelation": {
+      "additionalProperties": false,
+      "properties": {
+        "from_referent_id": {
+          "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+          "title": "From Referent Id",
+          "type": "string"
+        },
+        "relation": {
+          "enum": [
+            "compare",
+            "apply_to",
+            "derive_from",
+            "replace"
+          ],
+          "title": "Relation",
+          "type": "string"
+        },
+        "to_referent_id": {
+          "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+          "title": "To Referent Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation",
+        "from_referent_id",
+        "to_referent_id"
+      ],
+      "title": "ReferentRelation",
+      "type": "object"
+    },
+    "SourceLocator": {
+      "additionalProperties": false,
+      "properties": {
+        "application": {
+          "title": "Application",
+          "type": "string"
+        },
+        "document": {
+          "title": "Document",
+          "type": "string"
+        },
+        "locator": {
+          "title": "Locator",
+          "type": "string"
+        },
+        "occurred_at": {
+          "format": "date-time",
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "source_ref": {
+          "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+          "title": "Source Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_ref",
+        "application",
+        "document",
+        "locator",
+        "occurred_at"
+      ],
+      "title": "SourceLocator",
+      "type": "object"
+    }
+  },
+  "$id": "https://locus.local/contracts/v1/interaction_envelope.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "attachment_ids": {
+      "default": [],
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "maxItems": 1,
+      "title": "Attachment Ids",
+      "type": "array"
+    },
+    "envelope_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Envelope Id",
+      "type": "string"
+    },
+    "envelope_version": {
+      "const": "v1",
+      "default": "v1",
+      "title": "Envelope Version",
+      "type": "string"
+    },
+    "expires_at": {
+      "format": "date-time",
+      "title": "Expires At",
+      "type": "string"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "memories": {
+      "default": [],
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "title": "Memories",
+      "type": "array"
+    },
+    "omissions": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Omissions",
+      "type": "array"
+    },
+    "policy_receipt_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Policy Receipt Id",
+      "type": "string"
+    },
+    "recent_steps": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 12,
+      "title": "Recent Steps",
+      "type": "array"
+    },
+    "referent_graph": {
+      "$ref": "#/$defs/ReferentGraph"
+    },
+    "token_count": {
+      "maximum": 2000,
+      "minimum": 0,
+      "title": "Token Count",
+      "type": "integer"
+    },
+    "user_input": {
+      "title": "User Input",
+      "type": "string"
+    }
+  },
+  "required": [
+    "envelope_id",
+    "generated_at",
+    "expires_at",
+    "user_input",
+    "referent_graph",
+    "recent_steps",
+    "policy_receipt_id",
+    "token_count"
+  ],
+  "title": "InteractionEnvelope",
+  "type": "object"
+}

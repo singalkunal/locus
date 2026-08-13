@@ -1,0 +1,58 @@
+{
+  "$defs": {
+    "AgentCapability": {
+      "enum": [
+        "discover",
+        "connect",
+        "disconnect",
+        "start_session",
+        "resume_session",
+        "select_workspace",
+        "dispatch",
+        "stream",
+        "cancel",
+        "request_bounded_expansion",
+        "acknowledge_receipt",
+        "acknowledge_proposal"
+      ],
+      "title": "AgentCapability",
+      "type": "string"
+    }
+  },
+  "$id": "https://locus.local/contracts/v2/agent_destination.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "adapter_version": {
+      "minLength": 1,
+      "title": "Adapter Version",
+      "type": "string"
+    },
+    "capabilities": {
+      "items": {
+        "$ref": "#/$defs/AgentCapability"
+      },
+      "minItems": 1,
+      "title": "Capabilities",
+      "type": "array"
+    },
+    "destination_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Destination Id",
+      "type": "string"
+    },
+    "label": {
+      "minLength": 1,
+      "title": "Label",
+      "type": "string"
+    }
+  },
+  "required": [
+    "destination_id",
+    "label",
+    "adapter_version",
+    "capabilities"
+  ],
+  "title": "AgentDestination",
+  "type": "object"
+}

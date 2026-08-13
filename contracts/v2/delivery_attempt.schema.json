@@ -1,0 +1,80 @@
+{
+  "$id": "https://locus.local/contracts/v2/delivery_attempt.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "attempted_at": {
+      "format": "date-time",
+      "title": "Attempted At",
+      "type": "string"
+    },
+    "bundle_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Bundle Id",
+      "type": "string"
+    },
+    "context_receipt_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Context Receipt Id",
+      "type": "string"
+    },
+    "correction_epoch": {
+      "minimum": 0,
+      "title": "Correction Epoch",
+      "type": "integer"
+    },
+    "deletion_epoch": {
+      "minimum": 0,
+      "title": "Deletion Epoch",
+      "type": "integer"
+    },
+    "delivered_item_ids": {
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "title": "Delivered Item Ids",
+      "type": "array"
+    },
+    "delivery_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Delivery Id",
+      "type": "string"
+    },
+    "initial_state": {
+      "const": "indeterminate",
+      "default": "indeterminate",
+      "title": "Initial State",
+      "type": "string"
+    },
+    "policy_revision": {
+      "minimum": 1,
+      "title": "Policy Revision",
+      "type": "integer"
+    },
+    "serialized_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Serialized Hash",
+      "type": "string"
+    },
+    "transport_session_ref": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Transport Session Ref",
+      "type": "string"
+    }
+  },
+  "required": [
+    "delivery_id",
+    "bundle_id",
+    "context_receipt_id",
+    "attempted_at",
+    "transport_session_ref",
+    "delivered_item_ids",
+    "serialized_hash",
+    "policy_revision",
+    "correction_epoch",
+    "deletion_epoch"
+  ],
+  "title": "DeliveryAttempt",
+  "type": "object"
+}

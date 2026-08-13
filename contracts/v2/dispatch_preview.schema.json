@@ -1,0 +1,89 @@
+{
+  "$id": "https://locus.local/contracts/v2/dispatch_preview.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "bundle_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Bundle Id",
+      "type": "string"
+    },
+    "context_receipt_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Context Receipt Id",
+      "type": "string"
+    },
+    "correction_epoch": {
+      "minimum": 0,
+      "title": "Correction Epoch",
+      "type": "integer"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "deletion_epoch": {
+      "minimum": 0,
+      "title": "Deletion Epoch",
+      "type": "integer"
+    },
+    "destination_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Destination Id",
+      "type": "string"
+    },
+    "expires_at": {
+      "format": "date-time",
+      "title": "Expires At",
+      "type": "string"
+    },
+    "policy_revision": {
+      "minimum": 1,
+      "title": "Policy Revision",
+      "type": "integer"
+    },
+    "preview_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Preview Hash",
+      "type": "string"
+    },
+    "preview_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Preview Id",
+      "type": "string"
+    },
+    "serialized_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Serialized Hash",
+      "type": "string"
+    },
+    "session_ref": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Session Ref",
+      "type": "string"
+    },
+    "workspace_ref": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Workspace Ref",
+      "type": "string"
+    }
+  },
+  "required": [
+    "preview_id",
+    "destination_id",
+    "session_ref",
+    "workspace_ref",
+    "bundle_id",
+    "context_receipt_id",
+    "serialized_hash",
+    "policy_revision",
+    "correction_epoch",
+    "deletion_epoch",
+    "created_at",
+    "expires_at",
+    "preview_hash"
+  ],
+  "title": "DispatchPreview",
+  "type": "object"
+}

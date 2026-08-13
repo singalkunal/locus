@@ -1,0 +1,199 @@
+{
+  "$defs": {
+    "DeletionReceipt": {
+      "additionalProperties": false,
+      "properties": {
+        "backend_cleanup_pending": {
+          "title": "Backend Cleanup Pending",
+          "type": "boolean"
+        },
+        "deletion_id": {
+          "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+          "title": "Deletion Id",
+          "type": "string"
+        },
+        "external_copies_known": {
+          "items": {
+            "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+            "type": "string"
+          },
+          "title": "External Copies Known",
+          "type": "array"
+        },
+        "external_copies_possible": {
+          "items": {
+            "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+            "type": "string"
+          },
+          "title": "External Copies Possible",
+          "type": "array"
+        },
+        "locus_complete": {
+          "title": "Locus Complete",
+          "type": "boolean"
+        },
+        "target_ids": {
+          "items": {
+            "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+            "type": "string"
+          },
+          "title": "Target Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "deletion_id",
+        "target_ids",
+        "locus_complete",
+        "backend_cleanup_pending",
+        "external_copies_known",
+        "external_copies_possible"
+      ],
+      "title": "DeletionReceipt",
+      "type": "object"
+    },
+    "OutcomeAccepted": {
+      "additionalProperties": false,
+      "properties": {
+        "acceptance_id": {
+          "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+          "title": "Acceptance Id",
+          "type": "string"
+        },
+        "accepted_at": {
+          "format": "date-time",
+          "title": "Accepted At",
+          "type": "string"
+        },
+        "actor": {
+          "const": "confirmation_principal",
+          "title": "Actor",
+          "type": "string"
+        },
+        "actor_principal_id": {
+          "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+          "title": "Actor Principal Id",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "idempotency_key": {
+          "title": "Idempotency Key",
+          "type": "string"
+        },
+        "target_id": {
+          "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+          "title": "Target Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "acceptance_id",
+        "target_id",
+        "evidence_refs",
+        "accepted_at",
+        "actor",
+        "actor_principal_id",
+        "idempotency_key"
+      ],
+      "title": "OutcomeAccepted",
+      "type": "object"
+    }
+  },
+  "$id": "https://locus.local/contracts/v1/proposal_commit_receipt.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "affected_item_ids": {
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "title": "Affected Item Ids",
+      "type": "array"
+    },
+    "backend_cleanup_state": {
+      "title": "Backend Cleanup State",
+      "type": "string"
+    },
+    "commit_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Commit Id",
+      "type": "string"
+    },
+    "committed_at": {
+      "format": "date-time",
+      "title": "Committed At",
+      "type": "string"
+    },
+    "deletion_details": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DeletionReceipt"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "grant_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Grant Id",
+      "type": "string"
+    },
+    "journal_seq": {
+      "title": "Journal Seq",
+      "type": "integer"
+    },
+    "local_outcome": {
+      "enum": [
+        "committed",
+        "denied",
+        "stale",
+        "failed"
+      ],
+      "title": "Local Outcome",
+      "type": "string"
+    },
+    "outcome_accepted": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/OutcomeAccepted"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "projection_state": {
+      "title": "Projection State",
+      "type": "string"
+    },
+    "proposal_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Proposal Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "commit_id",
+    "proposal_id",
+    "grant_id",
+    "committed_at",
+    "journal_seq",
+    "affected_item_ids",
+    "local_outcome",
+    "projection_state",
+    "backend_cleanup_state"
+  ],
+  "title": "ProposalCommitReceipt",
+  "type": "object"
+}

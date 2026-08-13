@@ -1,0 +1,87 @@
+{
+  "$id": "https://locus.local/contracts/v1/rebuild_progress.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "applied_correction_ids": {
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "title": "Applied Correction Ids",
+      "type": "array"
+    },
+    "dry_run": {
+      "title": "Dry Run",
+      "type": "boolean"
+    },
+    "excluded_deleted_ids": {
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "title": "Excluded Deleted Ids",
+      "type": "array"
+    },
+    "generation_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Generation Id",
+      "type": "string"
+    },
+    "included_item_ids": {
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "title": "Included Item Ids",
+      "type": "array"
+    },
+    "manifest_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Manifest Hash",
+      "type": "string"
+    },
+    "observed_correction_epoch": {
+      "title": "Observed Correction Epoch",
+      "type": "integer"
+    },
+    "observed_deletion_epoch": {
+      "title": "Observed Deletion Epoch",
+      "type": "integer"
+    },
+    "published": {
+      "const": false,
+      "default": false,
+      "title": "Published",
+      "type": "boolean"
+    },
+    "rebuild_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Rebuild Id",
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "validated",
+        "stale",
+        "failed"
+      ],
+      "title": "State",
+      "type": "string"
+    }
+  },
+  "required": [
+    "rebuild_id",
+    "generation_id",
+    "dry_run",
+    "state",
+    "included_item_ids",
+    "excluded_deleted_ids",
+    "applied_correction_ids",
+    "observed_correction_epoch",
+    "observed_deletion_epoch",
+    "manifest_hash"
+  ],
+  "title": "RebuildProgress",
+  "type": "object"
+}

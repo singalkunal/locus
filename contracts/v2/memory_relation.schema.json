@@ -1,0 +1,194 @@
+{
+  "$id": "https://locus.local/contracts/v2/memory_relation.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "confidence_basis": {
+      "items": {
+        "enum": [
+          "source_directness",
+          "distinct_source_count",
+          "extractor_score",
+          "user_confirmation",
+          "conflict_present"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Confidence Basis",
+      "type": "array"
+    },
+    "evidence_refs": {
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Evidence Refs",
+      "type": "array"
+    },
+    "from_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "From Id",
+      "type": "string"
+    },
+    "from_type": {
+      "enum": [
+        "observation",
+        "evidence",
+        "episode",
+        "candidate",
+        "memory",
+        "referent",
+        "entity",
+        "topic"
+      ],
+      "title": "From Type",
+      "type": "string"
+    },
+    "generation_id": {
+      "anyOf": [
+        {
+          "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Generation Id"
+    },
+    "origin": {
+      "enum": [
+        "explicit_user",
+        "deterministic",
+        "model_hypothesis"
+      ],
+      "title": "Origin",
+      "type": "string"
+    },
+    "recorded_from": {
+      "format": "date-time",
+      "title": "Recorded From",
+      "type": "string"
+    },
+    "recorded_to": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Recorded To"
+    },
+    "relation_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Relation Id",
+      "type": "string"
+    },
+    "relation_type": {
+      "enum": [
+        "evidence_for",
+        "about_referent",
+        "mentions_entity",
+        "same_episode",
+        "episode_precedes",
+        "same_topic",
+        "supports",
+        "contradicts",
+        "supersedes",
+        "rationale_for",
+        "rejected_for",
+        "derived_from"
+      ],
+      "title": "Relation Type",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "current",
+        "historical",
+        "disputed",
+        "invalidated",
+        "deleted"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "to_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "To Id",
+      "type": "string"
+    },
+    "to_type": {
+      "enum": [
+        "observation",
+        "evidence",
+        "episode",
+        "candidate",
+        "memory",
+        "referent",
+        "entity",
+        "topic"
+      ],
+      "title": "To Type",
+      "type": "string"
+    },
+    "valid_from": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Valid From"
+    },
+    "valid_time_basis": {
+      "enum": [
+        "unknown",
+        "source_explicit",
+        "user_explicit"
+      ],
+      "title": "Valid Time Basis",
+      "type": "string"
+    },
+    "valid_to": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Valid To"
+    }
+  },
+  "required": [
+    "relation_id",
+    "from_type",
+    "from_id",
+    "to_type",
+    "to_id",
+    "relation_type",
+    "origin",
+    "evidence_refs",
+    "confidence_basis",
+    "valid_time_basis",
+    "recorded_from",
+    "status"
+  ],
+  "title": "MemoryRelation",
+  "type": "object"
+}

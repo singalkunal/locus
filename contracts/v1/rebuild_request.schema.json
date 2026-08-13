@@ -1,0 +1,46 @@
+{
+  "$id": "https://locus.local/contracts/v1/rebuild_request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "dry_run": {
+      "title": "Dry Run",
+      "type": "boolean"
+    },
+    "generation_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Generation Id",
+      "type": "string"
+    },
+    "observed_correction_epoch": {
+      "minimum": 0,
+      "title": "Observed Correction Epoch",
+      "type": "integer"
+    },
+    "observed_deletion_epoch": {
+      "minimum": 0,
+      "title": "Observed Deletion Epoch",
+      "type": "integer"
+    },
+    "source_seq_end": {
+      "minimum": 1,
+      "title": "Source Seq End",
+      "type": "integer"
+    },
+    "source_seq_start": {
+      "minimum": 1,
+      "title": "Source Seq Start",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "generation_id",
+    "source_seq_start",
+    "source_seq_end",
+    "dry_run",
+    "observed_correction_epoch",
+    "observed_deletion_epoch"
+  ],
+  "title": "RebuildRequest",
+  "type": "object"
+}

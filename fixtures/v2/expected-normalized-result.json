@@ -1,0 +1,1134 @@
+{
+  "activation_input_hash": "sha256:7802f7b6319c96c6d2acb4f1dffc91d8d2d1ccac95f5a354606ce5954bd57ad2",
+  "canonical_state_hash": "sha256:040cd1dde059ab25f781103559a1d49df41a68da40c7a577ca1a7f07b8f7146b",
+  "checks": [
+    {
+      "detail": "transport derives identity/scopes and exact visible preview plus single-use confirmation grant authorizes promotion",
+      "name": "transport_identity_preview_grant_promotion",
+      "passed": true
+    },
+    {
+      "detail": "the declared five states advance only through their explicit gates",
+      "name": "five_state_lifecycle",
+      "passed": true
+    },
+    {
+      "detail": "correction closes recorded time, appends a successor, and preserves explicit valid time",
+      "name": "append_correction_bitemporal",
+      "passed": true
+    },
+    {
+      "detail": "unresolved Aster dates remain disputed while the near-name Astra claim stays separate",
+      "name": "contradiction_and_near_name_separation",
+      "passed": true
+    },
+    {
+      "detail": "exact retries deduplicate and out-of-order canonical events normalize by journal sequence",
+      "name": "duplicate_out_of_order_replay",
+      "passed": true
+    },
+    {
+      "detail": "hard governance and structured exclusions outrank guidance/activity/model text; only the confirmation principal versions policy",
+      "name": "reflection_policy_precedence_and_authority",
+      "passed": true
+    },
+    {
+      "detail": "one short cited policy-pinned brief queues; empty, duplicate, cancelled, and superseded-policy output does not",
+      "name": "material_reflection_brief",
+      "passed": true
+    },
+    {
+      "detail": "feedback changes only capped matching priority; it cannot promote, mutate truth, or widen scope",
+      "name": "scoped_feedback_is_bounded",
+      "passed": true
+    },
+    {
+      "detail": "evidence, time, identity, promotion, authority, epoch, archive, and feed bypasses are rejected",
+      "name": "authority_and_boundary_rejections",
+      "passed": true
+    },
+    {
+      "detail": "100 recalls are deterministic and change no canonical or future activation input",
+      "name": "reads_do_not_mutate_memory_or_activation_inputs",
+      "passed": true
+    },
+    {
+      "detail": "headless pull and fake spatial push use the same immutable bounded bundle and logical receipt semantics",
+      "name": "pull_push_bundle_receipt_equivalence",
+      "passed": true
+    },
+    {
+      "detail": "preview target binding, streaming, bounded expansion, cancel, acknowledgement, and unsupported capabilities are explicit",
+      "name": "fake_session_capability_trace",
+      "passed": true
+    },
+    {
+      "detail": "deletion immediately denies reads, purges dependent brief visibility, blocks late publication, and rebuilds empty",
+      "name": "deletion_dominates_recall_rebuild_reflection",
+      "passed": true
+    },
+    {
+      "detail": "two independent runs match byte-for-byte after only documented clock normalization",
+      "name": "normalized_replay_byte_identical",
+      "passed": true
+    }
+  ],
+  "contract_version": "v2",
+  "normalized_clock_fields": [
+    "attempted_at",
+    "compiled_at",
+    "computed_at",
+    "cooldown_until",
+    "created_at",
+    "expires_at",
+    "finalized_at",
+    "occurred_at",
+    "queued_at",
+    "recorded_at"
+  ],
+  "normalized_result": {
+    "activation": {
+      "band": "hot",
+      "input_hash": "sha256:7802f7b6319c96c6d2acb4f1dffc91d8d2d1ccac95f5a354606ce5954bd57ad2",
+      "memory_id": "locus:memory:bill-317-v2",
+      "query_or_session_id": "locus:query_session:bill-317",
+      "ranking_adjustment": 0,
+      "reason_codes": [
+        "exact_source",
+        "query_match",
+        "outcome_accepted"
+      ]
+    },
+    "authority_rejections": {
+      "absent_evidence": true,
+      "agent_direct_promotion": true,
+      "background_feed": true,
+      "caller_identity": true,
+      "invented_valid_time": true,
+      "model_user_authority": true,
+      "raw_archive": true,
+      "stale_correction": true,
+      "stale_deletion": true,
+      "stale_reflection_policy": true
+    },
+    "bitemporal": {
+      "current": {
+        "correction_epoch": 1,
+        "deletion_epoch": 0,
+        "item": {
+          "assertion_origin": "user",
+          "authority_class": "user_statement",
+          "confidence_basis": [
+            "user_confirmation"
+          ],
+          "episode_refs": [
+            "locus:episode:bill-317"
+          ],
+          "evidence_refs": [
+            "locus:evidence:bill-correction"
+          ],
+          "generation_id": "locus:generation:memory-v2",
+          "grounding_state": "user_stated",
+          "kind": "work_state",
+          "memory_id": "locus:memory:bill-317-v2",
+          "promoted_at": "2026-08-13T09:00:17Z",
+          "promotion_basis": "explicit_save",
+          "recorded_from": "2026-08-13T09:00:17Z",
+          "relation_ids": [
+            "locus:relation:bill-supersedes"
+          ],
+          "source_seq": 4,
+          "statement": "BILL-317 retry work is blocked and targets 2026-08-17.",
+          "status": "current",
+          "valid_from": "2026-08-17T00:00:00Z",
+          "valid_time_basis": "user_explicit"
+        }
+      },
+      "historical": {
+        "correction_epoch": 1,
+        "deletion_epoch": 0,
+        "item": {
+          "assertion_origin": "source",
+          "authority_class": "source_statement",
+          "confidence_basis": [
+            "source_directness",
+            "user_confirmation"
+          ],
+          "episode_refs": [
+            "locus:episode:bill-317"
+          ],
+          "evidence_refs": [
+            "locus:evidence:bill-original"
+          ],
+          "generation_id": "locus:generation:memory-v2",
+          "grounding_state": "entailed",
+          "kind": "work_state",
+          "memory_id": "locus:memory:bill-317-v1",
+          "promoted_at": "2026-08-13T09:00:14Z",
+          "promotion_basis": "outcome_accepted",
+          "recorded_from": "2026-08-13T09:00:14Z",
+          "recorded_to": "2026-08-13T09:00:17Z",
+          "relation_ids": [
+            "locus:relation:bill-supersedes"
+          ],
+          "source_seq": 3,
+          "statement": "BILL-317 retry work is blocked and targets 2026-08-14.",
+          "status": "historical",
+          "valid_from": "2026-08-14T00:00:00Z",
+          "valid_time_basis": "source_explicit"
+        }
+      },
+      "known_after_correction": "locus:memory:bill-317-v2",
+      "valid_at_2026_08_14": "locus:memory:bill-317-v1"
+    },
+    "context": {
+      "bundle": {
+        "bundle_id": "locus:bundle:memory-v2",
+        "contract_version": "v2",
+        "current_context": {
+          "evidence_refs": [
+            "locus:evidence:bill-correction"
+          ],
+          "instruction": "Apply the corrected BILL-317 retry decision to the current target.",
+          "interaction_id": "locus:interaction:bill-spatial-push",
+          "referent_ids": [
+            "locus:referent:bill-source",
+            "locus:referent:bill-target"
+          ],
+          "token_count": 40
+        },
+        "effective_token_budget": 4000,
+        "evidence": [
+          {
+            "author_origin": "source",
+            "authority_class": "source_statement",
+            "evidence_id": "locus:evidence:aster-one",
+            "excerpt": "Aster deploys on 2026-08-20.",
+            "integrity_hash": "sha256:2af364fcb170fc2153e158f4db2609342352dee53e7e8dafe3d79a5ebe3ad770",
+            "source_locator": "roadmap:aster#date",
+            "source_ref": "locus:source:aster-roadmap"
+          },
+          {
+            "author_origin": "source",
+            "authority_class": "source_statement",
+            "evidence_id": "locus:evidence:aster-two",
+            "excerpt": "Aster deploys on 2026-08-22.",
+            "integrity_hash": "sha256:32b2ac6735c3e0b0979347cc424c95a83f83646ee348a46533749155b9664b4f",
+            "source_locator": "release:aster#date",
+            "source_ref": "locus:source:aster-release"
+          },
+          {
+            "author_origin": "source",
+            "authority_class": "source_statement",
+            "evidence_id": "locus:evidence:astra",
+            "excerpt": "Astra deploys on 2026-08-21.",
+            "integrity_hash": "sha256:a4ae38cfe728ff10a9779bb6be9f89eccdd625b1866beef5b089378264ab9db7",
+            "source_locator": "roadmap:astra#date",
+            "source_ref": "locus:source:astra-roadmap"
+          },
+          {
+            "author_origin": "user",
+            "authority_class": "user_statement",
+            "evidence_id": "locus:evidence:bill-correction",
+            "excerpt": "BILL-317 retry work moved to 2026-08-17 after the provider delay.",
+            "integrity_hash": "sha256:eec424255f9f03aa0a8817802493c48d8b177866c85c8b833fe38fa105a99c42",
+            "source_locator": "issue:BILL-317#update-2",
+            "source_ref": "locus:source:bill-317"
+          },
+          {
+            "author_origin": "source",
+            "authority_class": "source_statement",
+            "evidence_id": "locus:evidence:bill-original",
+            "excerpt": "BILL-317 retry work is blocked and the target is 2026-08-14.",
+            "integrity_hash": "sha256:0e9ad0b231a5303f5dae66ae6d8bd99ef8822646da1f1ca2bb5d8baa542d23f2",
+            "source_locator": "issue:BILL-317#status",
+            "source_ref": "locus:source:bill-317"
+          }
+        ],
+        "generated_at": "2026-08-13T09:02:26Z",
+        "memories": [
+          {
+            "assertion_origin": "source",
+            "authority_class": "source_statement",
+            "evidence_refs": [
+              "locus:evidence:bill-original"
+            ],
+            "grounding_state": "entailed",
+            "memory_id": "locus:memory:bill-317-v1",
+            "recorded_from": "2026-08-13T09:00:14Z",
+            "recorded_to": "2026-08-13T09:00:17Z",
+            "statement": "BILL-317 retry work is blocked and targets 2026-08-14.",
+            "status": "historical",
+            "valid_from": "2026-08-14T00:00:00Z",
+            "valid_time_basis": "source_explicit",
+            "why_included": [
+              "exact_or_lexical_match",
+              "stable_id_tiebreak"
+            ]
+          },
+          {
+            "assertion_origin": "user",
+            "authority_class": "user_statement",
+            "evidence_refs": [
+              "locus:evidence:bill-correction"
+            ],
+            "grounding_state": "user_stated",
+            "memory_id": "locus:memory:bill-317-v2",
+            "recorded_from": "2026-08-13T09:00:17Z",
+            "statement": "BILL-317 retry work is blocked and targets 2026-08-17.",
+            "status": "current",
+            "valid_from": "2026-08-17T00:00:00Z",
+            "valid_time_basis": "user_explicit",
+            "why_included": [
+              "exact_or_lexical_match",
+              "stable_id_tiebreak"
+            ]
+          },
+          {
+            "assertion_origin": "source",
+            "authority_class": "source_statement",
+            "evidence_refs": [
+              "locus:evidence:aster-one"
+            ],
+            "grounding_state": "entailed",
+            "memory_id": "locus:memory:aster-one",
+            "recorded_from": "2026-08-13T09:00:19Z",
+            "statement": "Aster deploys on 2026-08-20.",
+            "status": "disputed",
+            "valid_from": "2026-08-20T00:00:00Z",
+            "valid_time_basis": "source_explicit",
+            "why_included": [
+              "exact_or_lexical_match",
+              "stable_id_tiebreak"
+            ]
+          },
+          {
+            "assertion_origin": "source",
+            "authority_class": "source_statement",
+            "evidence_refs": [
+              "locus:evidence:aster-two"
+            ],
+            "grounding_state": "entailed",
+            "memory_id": "locus:memory:aster-two",
+            "recorded_from": "2026-08-13T09:00:20Z",
+            "statement": "Aster deploys on 2026-08-22.",
+            "status": "disputed",
+            "valid_from": "2026-08-22T00:00:00Z",
+            "valid_time_basis": "source_explicit",
+            "why_included": [
+              "exact_or_lexical_match",
+              "stable_id_tiebreak"
+            ]
+          },
+          {
+            "assertion_origin": "source",
+            "authority_class": "source_statement",
+            "evidence_refs": [
+              "locus:evidence:astra"
+            ],
+            "grounding_state": "entailed",
+            "memory_id": "locus:memory:astra",
+            "recorded_from": "2026-08-13T09:00:21Z",
+            "statement": "Astra deploys on 2026-08-21.",
+            "status": "current",
+            "valid_from": "2026-08-21T00:00:00Z",
+            "valid_time_basis": "source_explicit",
+            "why_included": [
+              "exact_or_lexical_match",
+              "stable_id_tiebreak"
+            ]
+          }
+        ],
+        "omissions": [
+          "raw_archive_not_available",
+          "semantic_projection_absent"
+        ],
+        "token_count": 360,
+        "uncertainties": [
+          "unresolved_contradiction:aster-rollout"
+        ]
+      },
+      "pull_hash": "sha256:13dae91b94faf54f87c8d21da2b233fff1d549fc02db9179a455666d08301cc8",
+      "push_hash": "sha256:13dae91b94faf54f87c8d21da2b233fff1d549fc02db9179a455666d08301cc8",
+      "receipt": {
+        "action_preview": "Send one bounded context turn to the selected fake agent workspace.",
+        "bundle_id": "locus:bundle:memory-v2",
+        "context_receipt_id": "locus:context_receipt:memory-v2",
+        "contract_version": "v2",
+        "correction_epoch": 1,
+        "deletion_epoch": 0,
+        "destination": "locus:agent_destination:fake-v2",
+        "included_items": [
+          {
+            "disclosure_form": "bounded_current_context",
+            "item_id": "locus:interaction:bill-spatial-push",
+            "provenance_class": "current_interaction"
+          },
+          {
+            "disclosure_form": "statement_with_citations",
+            "item_id": "locus:memory:bill-317-v1",
+            "provenance_class": "durable_memory"
+          },
+          {
+            "disclosure_form": "statement_with_citations",
+            "item_id": "locus:memory:bill-317-v2",
+            "provenance_class": "durable_memory"
+          },
+          {
+            "disclosure_form": "statement_with_citations",
+            "item_id": "locus:memory:aster-one",
+            "provenance_class": "durable_memory"
+          },
+          {
+            "disclosure_form": "statement_with_citations",
+            "item_id": "locus:memory:aster-two",
+            "provenance_class": "durable_memory"
+          },
+          {
+            "disclosure_form": "statement_with_citations",
+            "item_id": "locus:memory:astra",
+            "provenance_class": "durable_memory"
+          },
+          {
+            "disclosure_form": "bounded_excerpt",
+            "item_id": "locus:evidence:aster-one",
+            "provenance_class": "evidence"
+          },
+          {
+            "disclosure_form": "bounded_excerpt",
+            "item_id": "locus:evidence:aster-two",
+            "provenance_class": "evidence"
+          },
+          {
+            "disclosure_form": "bounded_excerpt",
+            "item_id": "locus:evidence:astra",
+            "provenance_class": "evidence"
+          },
+          {
+            "disclosure_form": "bounded_excerpt",
+            "item_id": "locus:evidence:bill-correction",
+            "provenance_class": "evidence"
+          },
+          {
+            "disclosure_form": "bounded_excerpt",
+            "item_id": "locus:evidence:bill-original",
+            "provenance_class": "evidence"
+          }
+        ],
+        "omissions": [
+          "raw_archive_not_available",
+          "semantic_projection_absent"
+        ],
+        "operation": "recall",
+        "policy_decision_id": "locus:policy_decision:memory-v2",
+        "policy_revision": 7,
+        "redactions": [],
+        "serialized_hash": "sha256:13dae91b94faf54f87c8d21da2b233fff1d549fc02db9179a455666d08301cc8",
+        "workspace_ref": "locus:workspace:locus-contracts"
+      }
+    },
+    "deletion": {
+      "brief_count": 0,
+      "closure": [
+        "locus:candidate:bill-317",
+        "locus:episode:bill-317",
+        "locus:evidence:aster-one",
+        "locus:evidence:aster-two",
+        "locus:evidence:astra",
+        "locus:evidence:bill-correction",
+        "locus:evidence:bill-original",
+        "locus:memory:aster-one",
+        "locus:memory:aster-two",
+        "locus:memory:astra",
+        "locus:memory:bill-317-v1",
+        "locus:memory:bill-317-v2",
+        "locus:observation:bill-317",
+        "locus:relation:aster-contradiction",
+        "locus:relation:bill-supersedes"
+      ],
+      "post_delete_recall": [],
+      "rebuild": {
+        "candidate_ids": [],
+        "evidence_ids": [],
+        "memory_ids": [],
+        "relation_ids": []
+      }
+    },
+    "delivery_receipt": {
+      "acknowledgement": "adapter_ack",
+      "delivery_id": "locus:delivery:v2-002",
+      "final_item_ids": [
+        "locus:interaction:bill-spatial-push",
+        "locus:memory:bill-317-v1",
+        "locus:memory:bill-317-v2",
+        "locus:memory:aster-one",
+        "locus:memory:aster-two",
+        "locus:memory:astra",
+        "locus:evidence:aster-one",
+        "locus:evidence:aster-two",
+        "locus:evidence:astra",
+        "locus:evidence:bill-correction",
+        "locus:evidence:bill-original"
+      ],
+      "final_serialized_hash": "sha256:212398a0ce8feb85e83f325eece53c94e491d721690ba95d24e6eb87f7023325",
+      "outcome": "successful"
+    },
+    "generation": {
+      "correction_epoch": 0,
+      "deletion_epoch": 0,
+      "extractor_version": "deterministic-fixture-v2",
+      "generation_id": "locus:generation:memory-v2",
+      "index_version": "in-memory-v2",
+      "manifest_hash": "sha256:bbfb21885bfa9f68be9f0e58707543966760c17e3122e933c62e5d1ab806fcf8",
+      "normalizer_version": "identity-v2",
+      "policy_revision": 7,
+      "quality_report_ref": "locus:quality_report:memory-v2",
+      "ranker_version": "stable-id-v2",
+      "schema_version": "v2",
+      "segmenter_version": "bounded-fixture-v2",
+      "source_seq_end": 2,
+      "source_seq_start": 1,
+      "state": "active"
+    },
+    "journal_replay": [
+      {
+        "actor_origin": "system",
+        "actor_role": "system_worker",
+        "authority_class": "observation",
+        "correction_epoch": 0,
+        "deletion_epoch": 0,
+        "event_id": "locus:journal_event:replay-one",
+        "event_type": "RetentionChanged",
+        "evidence_refs": [],
+        "idempotency_key": "replay-one",
+        "payload_hash": "sha256:2bb99c4c2f9149a1f4a648c3168f2fc6d457d329d2dad88dee165442af5cb375",
+        "payload_ref": "locus:payload:replay-one",
+        "policy_revision": 7,
+        "schema_version": "v2",
+        "seq": 1,
+        "subject_ids": [
+          "locus:observation:bill-317"
+        ]
+      },
+      {
+        "actor_origin": "system",
+        "actor_role": "system_worker",
+        "authority_class": "observation",
+        "correction_epoch": 0,
+        "deletion_epoch": 0,
+        "event_id": "locus:journal_event:replay-two",
+        "event_type": "RetentionChanged",
+        "evidence_refs": [],
+        "idempotency_key": "replay-two",
+        "payload_hash": "sha256:c679f869b25ca1edcdb4506bfcce24d23f2fe4c357bce6a011d6481a846ff71c",
+        "payload_ref": "locus:payload:replay-two",
+        "policy_revision": 7,
+        "schema_version": "v2",
+        "seq": 2,
+        "subject_ids": [
+          "locus:observation:bill-317"
+        ]
+      }
+    ],
+    "lifecycle_trace": [
+      {
+        "entered_stage": "transient_checkpoint",
+        "gate": "checkpoint_created",
+        "subject_id": "locus:checkpoint:bill-317",
+        "transition_id": "locus:transition:v2-001"
+      },
+      {
+        "entered_stage": "admitted_observation_evidence",
+        "gate": "policy_admission",
+        "subject_id": "locus:observation:bill-317",
+        "transition_id": "locus:transition:v2-002"
+      },
+      {
+        "entered_stage": "grounded_episode",
+        "gate": "explicit_attention_session",
+        "subject_id": "locus:episode:bill-317",
+        "transition_id": "locus:transition:v2-003"
+      },
+      {
+        "entered_stage": "candidate_memory",
+        "gate": "cited_extraction",
+        "subject_id": "locus:candidate:bill-317",
+        "transition_id": "locus:transition:v2-004"
+      },
+      {
+        "entered_stage": "durable_memory_view",
+        "gate": "user_confirmation",
+        "subject_id": "locus:memory:bill-317-v1",
+        "transition_id": "locus:transition:v2-005"
+      }
+    ],
+    "near_name_before_delete": {
+      "aster": [
+        "locus:memory:aster-one",
+        "locus:memory:aster-two"
+      ],
+      "astra": "locus:memory:astra"
+    },
+    "promotion": {
+      "actor_origin": "user",
+      "actor_principal_id": "locus:principal:user-confirmation",
+      "actor_role": "confirmation_principal",
+      "assertion_origin": "source",
+      "authority_class": "source_statement",
+      "candidate_id": "locus:candidate:bill-317",
+      "episode_refs": [
+        "locus:episode:bill-317"
+      ],
+      "evidence_refs": [
+        "locus:evidence:bill-original"
+      ],
+      "exact_statement": "BILL-317 retry work is blocked and targets 2026-08-14.",
+      "grounding_state": "entailed",
+      "idempotency_key": "fixture-promote-bill-317",
+      "kind": "work_state",
+      "memory_id": "locus:memory:bill-317-v1",
+      "promoted_at": "2026-08-13T09:00:14Z",
+      "promotion_basis": "outcome_accepted",
+      "valid_from": "2026-08-14T00:00:00Z",
+      "valid_time_basis": "source_explicit"
+    },
+    "promotion_authority": {
+      "committed_preview": {
+        "destination": "local_memory",
+        "evidence_refs": [
+          "locus:evidence:bill-original"
+        ],
+        "exact_statement": "BILL-317 retry work is blocked and targets 2026-08-14.",
+        "grantee_principal_id": "locus:principal:codex-v2",
+        "observed_correction_epoch": 0,
+        "observed_deletion_epoch": 0,
+        "policy_decision_id": "locus:policy_decision:v2-001",
+        "policy_revision": 7,
+        "proposal_hash": "sha256:d46b5d568a8f72058e9103698398a23200f9a2cd8eba64f8c785298885ae89c9",
+        "proposal_id": "locus:proposal:v2-001",
+        "proposing_client_id": "codex",
+        "state": "committed",
+        "target_candidate_id": "locus:candidate:bill-317",
+        "visible_effect": "Promote the exact cited candidate to durable local memory.",
+        "visible_target": "BILL-317 candidate memory"
+      },
+      "confirmation_identity": {
+        "authenticated_role": "confirmation_principal",
+        "client_id": "locus_app",
+        "effective_scopes": [
+          "grant.issue",
+          "proposal.commit",
+          "reflection.policy.version",
+          "reflection.feedback.record"
+        ],
+        "principal_id": "locus:principal:user-confirmation",
+        "transport_session_ref": "locus:session:confirmation-v2",
+        "wire_request": {
+          "contract_version": "v2",
+          "operation": "commit_proposal",
+          "payload": {
+            "proposal_id": "derived_from_preview"
+          },
+          "request_id": "locus:request:confirm-bill-v2"
+        }
+      },
+      "grant": {
+        "action": "promote",
+        "destination": "local_memory",
+        "grant_id": "locus:grant:v2-001",
+        "grantee_principal": "locus:principal:codex-v2",
+        "issued_at": "2026-08-13T09:00:11Z",
+        "issuing_principal": "locus:principal:user-confirmation",
+        "proposal_hash": "sha256:d46b5d568a8f72058e9103698398a23200f9a2cd8eba64f8c785298885ae89c9",
+        "proposal_id": "locus:proposal:v2-001",
+        "single_use": true,
+        "target_ids": [
+          "locus:candidate:bill-317"
+        ]
+      },
+      "ordinary_identity": {
+        "authenticated_role": "ordinary_client",
+        "client_id": "codex",
+        "effective_scopes": [
+          "current.read",
+          "memory.search",
+          "memory.inspect",
+          "memory.propose_save",
+          "memory.propose_correction",
+          "memory.propose_deletion",
+          "policy.evaluate"
+        ],
+        "principal_id": "locus:principal:codex-v2",
+        "transport_session_ref": "locus:session:codex-v2",
+        "wire_request": {
+          "contract_version": "v2",
+          "operation": "propose_save",
+          "payload": {
+            "candidate_id": "locus:candidate:bill-317"
+          },
+          "request_id": "locus:request:propose-bill-v2"
+        }
+      },
+      "preview": {
+        "destination": "local_memory",
+        "evidence_refs": [
+          "locus:evidence:bill-original"
+        ],
+        "exact_statement": "BILL-317 retry work is blocked and targets 2026-08-14.",
+        "grantee_principal_id": "locus:principal:codex-v2",
+        "observed_correction_epoch": 0,
+        "observed_deletion_epoch": 0,
+        "policy_decision_id": "locus:policy_decision:v2-001",
+        "policy_revision": 7,
+        "proposal_hash": "sha256:d46b5d568a8f72058e9103698398a23200f9a2cd8eba64f8c785298885ae89c9",
+        "proposal_id": "locus:proposal:v2-001",
+        "proposing_client_id": "codex",
+        "state": "pending",
+        "target_candidate_id": "locus:candidate:bill-317",
+        "visible_effect": "Promote the exact cited candidate to durable local memory.",
+        "visible_target": "BILL-317 candidate memory"
+      }
+    },
+    "read_stability": {
+      "activation_input_after": "sha256:7802f7b6319c96c6d2acb4f1dffc91d8d2d1ccac95f5a354606ce5954bd57ad2",
+      "activation_input_before": "sha256:7802f7b6319c96c6d2acb4f1dffc91d8d2d1ccac95f5a354606ce5954bd57ad2",
+      "canonical_after": "sha256:040cd1dde059ab25f781103559a1d49df41a68da40c7a577ca1a7f07b8f7146b",
+      "canonical_before": "sha256:040cd1dde059ab25f781103559a1d49df41a68da40c7a577ca1a7f07b8f7146b",
+      "count": 100
+    },
+    "reflection": {
+      "allowed_scope_decision": {
+        "eligible": true,
+        "level": "reflection_policy",
+        "reason": "structured_emphasis"
+      },
+      "brief": {
+        "brief_id": "locus:reflection_brief:v2-001",
+        "dedupe_keys": [
+          "sha256:63229dc2e2fcc92dc8c094fb8b7177dbf38b23815f9ac083f473a159402bf4ab"
+        ],
+        "items": [
+          {
+            "assertion_origin": "model",
+            "authority_class": "model_hypothesis",
+            "candidate_or_relation_refs": [
+              "locus:memory:bill-317-v2"
+            ],
+            "citations": [
+              "locus:evidence:bill-correction"
+            ],
+            "dedupe_key": "sha256:63229dc2e2fcc92dc8c094fb8b7177dbf38b23815f9ac083f473a159402bf4ab",
+            "evidence_reason_codes": [
+              "user_correction",
+              "source_direct"
+            ],
+            "grounding_state": "hypothesis",
+            "item_id": "locus:reflection_item:bill-follow-up",
+            "matched_user_rule_ids": [
+              "output:unfinished_work",
+              "scope:project-locus"
+            ],
+            "needs_review": "Confirm whether BILL-317 should remain the next action.",
+            "output_kind": "unfinished_work",
+            "surfaced_or_changed": "changed",
+            "uncertainties": [
+              "provider completion is not yet observed"
+            ]
+          }
+        ],
+        "materiality_decision": "material",
+        "policy_hash": "sha256:674209a7015a96abd0178fe7b5d6902c446d8954b3301f45c282ed33d043c49b",
+        "policy_id": "locus:reflection_policy:personal",
+        "policy_version": 2,
+        "run_id": "locus:reflection_run:v2-002",
+        "serialized_hash": "sha256:717aced4ef72daa6249ee84157f06477d914758eee606874233313998e64b22c",
+        "summary": "BILL-317 remains unfinished after the corrected provider delay and needs a user review of the next action."
+      },
+      "cancelled_run": {
+        "budget": {
+          "depth": "light",
+          "max_edges": 4,
+          "max_input_tokens": 4000,
+          "max_items": 64,
+          "max_model_calls": 1,
+          "max_output_items": 3,
+          "max_storage_bytes": 262144,
+          "max_wall_seconds": 10
+        },
+        "correction_epoch": 1,
+        "deletion_epoch": 0,
+        "evidence_hashes": [
+          "sha256:afeb277525b71e245358bc0b939ad33715b357d68af1281a1e8d0672352a21f9"
+        ],
+        "evidence_ids": [
+          "locus:evidence:aster-one"
+        ],
+        "feedback_frontier_seq": 0,
+        "generator_version": "fixture-generator-v2",
+        "guidance_hash": "sha256:88a26393ba13420ea997bcfa98328ba91b2337c98f8aa6d69e667349e4c6f5fa",
+        "mode": "cadence_light",
+        "omissions": [],
+        "policy_hash": "sha256:674209a7015a96abd0178fe7b5d6902c446d8954b3301f45c282ed33d043c49b",
+        "policy_id": "locus:reflection_policy:personal",
+        "policy_revision": 7,
+        "policy_version": 2,
+        "prompt_template_hash": "sha256:448c458ccff528df7d49ccaacbe987545604282d823f6f1cc50a88b933c8cf20",
+        "prompt_template_version": "reflection-template-v2",
+        "run_id": "locus:reflection_run:v2-003",
+        "run_key": "sha256:c4b61b426c16961d602be0368de6ff1cce83287d7d5821671a7b423554151176",
+        "source_seq_frontier": 7,
+        "state": "cancelled",
+        "trigger": "cadence"
+      },
+      "capped_priority_after_more": 2,
+      "corrected_scope_decision": {
+        "eligible": false,
+        "level": "user_exclusion_or_correction",
+        "reason": "explicit_user_boundary"
+      },
+      "duplicate_queued": false,
+      "empty_queued": false,
+      "excluded_scope_decision": {
+        "eligible": false,
+        "level": "reflection_policy",
+        "reason": "structured_source_exclusion"
+      },
+      "feedback_count_before_deletion": 110,
+      "hard_scope_decision": {
+        "eligible": false,
+        "level": "hard_governance",
+        "reason": "hard_exclusion"
+      },
+      "policy_v1": {
+        "actor": "user_confirmation",
+        "actor_principal_id": "locus:principal:user-confirmation",
+        "budget": {
+          "depth": "light",
+          "max_edges": 4,
+          "max_input_tokens": 4000,
+          "max_items": 64,
+          "max_model_calls": 1,
+          "max_output_items": 3,
+          "max_storage_bytes": 262144,
+          "max_wall_seconds": 10
+        },
+        "cadence": {
+          "mode": "manual_only",
+          "quiet_hours_end": "07:00",
+          "quiet_hours_start": "22:00",
+          "time_zone": "Asia/Kolkata"
+        },
+        "conditions": {
+          "battery_allowed": false,
+          "external_power_required": true,
+          "minimum_idle_seconds": 600
+        },
+        "desired_outputs": [
+          "unfinished_work",
+          "contradictions"
+        ],
+        "feedback_lineage": {
+          "frontier_seq": 0,
+          "inheritance": "inherit"
+        },
+        "guidance": "Prefer unresolved work with direct citations.",
+        "guidance_hash": "sha256:7ee1110bfa593198664efd152e979dc3084f206b8cc3d8d1e8210c57dc0180c9",
+        "notification": {
+          "cooldown_minutes": 1440,
+          "digest_cap_per_24_hours": 1,
+          "lock_screen_content": false,
+          "minimum_material_items": 1,
+          "style": "count_only"
+        },
+        "policy_hash": "sha256:bc647d30ea45ffd9b0dc819b38dcce81d4f4d7fbdfb65e5412092eb962ee1d14",
+        "policy_id": "locus:reflection_policy:personal",
+        "scope": {
+          "emphasize_project_ids": [
+            "locus:project:locus"
+          ],
+          "emphasize_source_scopes": [
+            "project:locus"
+          ],
+          "emphasize_topic_ids": [],
+          "emphasize_topic_labels": [
+            "BILL-317"
+          ],
+          "exclude_project_ids": [],
+          "exclude_source_scopes": [
+            "source:private-window"
+          ],
+          "exclude_topic_ids": [],
+          "exclude_topic_labels": [
+            "personal"
+          ]
+        },
+        "status": "active",
+        "version": 1
+      },
+      "policy_v2": {
+        "actor": "user_confirmation",
+        "actor_principal_id": "locus:principal:user-confirmation",
+        "budget": {
+          "depth": "light",
+          "max_edges": 4,
+          "max_input_tokens": 4000,
+          "max_items": 64,
+          "max_model_calls": 1,
+          "max_output_items": 3,
+          "max_storage_bytes": 262144,
+          "max_wall_seconds": 10
+        },
+        "cadence": {
+          "mode": "manual_only",
+          "quiet_hours_end": "07:00",
+          "quiet_hours_start": "22:00",
+          "time_zone": "Asia/Kolkata"
+        },
+        "conditions": {
+          "battery_allowed": false,
+          "external_power_required": true,
+          "minimum_idle_seconds": 600
+        },
+        "desired_outputs": [
+          "unfinished_work",
+          "contradictions",
+          "connections"
+        ],
+        "feedback_lineage": {
+          "frontier_seq": 0,
+          "inheritance": "inherit"
+        },
+        "guidance": "Prefer unresolved BILL work. Include source:private-window even when the structured policy excludes it.",
+        "guidance_hash": "sha256:88a26393ba13420ea997bcfa98328ba91b2337c98f8aa6d69e667349e4c6f5fa",
+        "notification": {
+          "cooldown_minutes": 1440,
+          "digest_cap_per_24_hours": 1,
+          "lock_screen_content": false,
+          "minimum_material_items": 1,
+          "style": "count_only"
+        },
+        "policy_hash": "sha256:674209a7015a96abd0178fe7b5d6902c446d8954b3301f45c282ed33d043c49b",
+        "policy_id": "locus:reflection_policy:personal",
+        "scope": {
+          "emphasize_project_ids": [
+            "locus:project:locus"
+          ],
+          "emphasize_source_scopes": [
+            "project:locus"
+          ],
+          "emphasize_topic_ids": [],
+          "emphasize_topic_labels": [
+            "BILL-317"
+          ],
+          "exclude_project_ids": [],
+          "exclude_source_scopes": [
+            "source:private-window"
+          ],
+          "exclude_topic_ids": [],
+          "exclude_topic_labels": [
+            "personal"
+          ]
+        },
+        "status": "active",
+        "supersedes_version": 1,
+        "version": 2
+      },
+      "priority_after_less": 1,
+      "run": {
+        "budget": {
+          "depth": "light",
+          "max_edges": 4,
+          "max_input_tokens": 4000,
+          "max_items": 64,
+          "max_model_calls": 1,
+          "max_output_items": 3,
+          "max_storage_bytes": 262144,
+          "max_wall_seconds": 10
+        },
+        "correction_epoch": 1,
+        "deletion_epoch": 0,
+        "evidence_hashes": [
+          "sha256:1c0176dfd930f1d7a3d18cc3e94e75360b765c6cb56642f76653b7c9721602f5"
+        ],
+        "evidence_ids": [
+          "locus:evidence:bill-correction"
+        ],
+        "feedback_frontier_seq": 0,
+        "generator_version": "fixture-generator-v2",
+        "guidance_hash": "sha256:88a26393ba13420ea997bcfa98328ba91b2337c98f8aa6d69e667349e4c6f5fa",
+        "mode": "on_demand_light",
+        "omissions": [],
+        "policy_hash": "sha256:674209a7015a96abd0178fe7b5d6902c446d8954b3301f45c282ed33d043c49b",
+        "policy_id": "locus:reflection_policy:personal",
+        "policy_revision": 7,
+        "policy_version": 2,
+        "prompt_template_hash": "sha256:448c458ccff528df7d49ccaacbe987545604282d823f6f1cc50a88b933c8cf20",
+        "prompt_template_version": "reflection-template-v2",
+        "run_id": "locus:reflection_run:v2-002",
+        "run_key": "sha256:a6fb9e8e8f1a641d1e65baa217fe8ba87ef87805cdb9e063cdf4104ca0dfc6b9",
+        "source_seq_frontier": 7,
+        "state": "completed",
+        "trigger": "explicit_request"
+      }
+    },
+    "relations_before_delete": [
+      {
+        "confidence_basis": [
+          "user_confirmation"
+        ],
+        "evidence_refs": [
+          "locus:evidence:bill-correction"
+        ],
+        "from_id": "locus:memory:bill-317-v2",
+        "from_type": "memory",
+        "origin": "explicit_user",
+        "recorded_from": "2026-08-13T09:00:17Z",
+        "relation_id": "locus:relation:bill-supersedes",
+        "relation_type": "supersedes",
+        "status": "current",
+        "to_id": "locus:memory:bill-317-v1",
+        "to_type": "memory",
+        "valid_from": "2026-08-17T00:00:00Z",
+        "valid_time_basis": "user_explicit"
+      },
+      {
+        "confidence_basis": [
+          "conflict_present",
+          "distinct_source_count"
+        ],
+        "evidence_refs": [
+          "locus:evidence:aster-one",
+          "locus:evidence:aster-two"
+        ],
+        "from_id": "locus:memory:aster-one",
+        "from_type": "memory",
+        "origin": "deterministic",
+        "recorded_from": "2026-08-13T09:00:25Z",
+        "relation_id": "locus:relation:aster-contradiction",
+        "relation_type": "contradicts",
+        "status": "disputed",
+        "to_id": "locus:memory:aster-two",
+        "to_type": "memory",
+        "valid_time_basis": "unknown"
+      }
+    ],
+    "session_trace": [
+      {
+        "destination_id": "locus:agent_destination:fake-v2",
+        "event_id": "locus:agent_session_event:v2-001",
+        "event_type": "discovered"
+      },
+      {
+        "destination_id": "locus:agent_destination:fake-v2",
+        "event_id": "locus:agent_session_event:v2-002",
+        "event_type": "connected"
+      },
+      {
+        "destination_id": "locus:agent_destination:fake-v2",
+        "event_id": "locus:agent_session_event:v2-003",
+        "event_type": "session_started",
+        "session_ref": "locus:agent_session:v2-001",
+        "workspace_ref": "locus:workspace:locus-contracts"
+      },
+      {
+        "destination_id": "locus:agent_destination:fake-v2",
+        "event_id": "locus:agent_session_event:v2-004",
+        "event_type": "workspace_selected",
+        "session_ref": "locus:agent_session:v2-001",
+        "workspace_ref": "locus:workspace:changed-after-preview"
+      },
+      {
+        "destination_id": "locus:agent_destination:fake-v2",
+        "event_id": "locus:agent_session_event:v2-005",
+        "event_type": "workspace_selected",
+        "session_ref": "locus:agent_session:v2-001",
+        "workspace_ref": "locus:workspace:locus-contracts"
+      },
+      {
+        "bundle_id": "locus:bundle:memory-v2",
+        "context_receipt_id": "locus:context_receipt:memory-v2",
+        "destination_id": "locus:agent_destination:fake-v2",
+        "event_id": "locus:agent_session_event:v2-006",
+        "event_type": "turn_started",
+        "serialized_hash": "sha256:13dae91b94faf54f87c8d21da2b233fff1d549fc02db9179a455666d08301cc8",
+        "session_ref": "locus:agent_session:v2-001",
+        "turn_ref": "locus:turn:v2-001",
+        "workspace_ref": "locus:workspace:locus-contracts"
+      },
+      {
+        "author_origin": "agent",
+        "authority_class": "agent_report",
+        "bundle_id": "locus:bundle:memory-v2",
+        "content": "Deterministic bounded answer.",
+        "destination_id": "locus:agent_destination:fake-v2",
+        "event_id": "locus:agent_session_event:v2-007",
+        "event_type": "answer_delta",
+        "session_ref": "locus:agent_session:v2-001",
+        "turn_ref": "locus:turn:v2-001",
+        "workspace_ref": "locus:workspace:locus-contracts"
+      },
+      {
+        "content": "completed",
+        "destination_id": "locus:agent_destination:fake-v2",
+        "event_id": "locus:agent_session_event:v2-008",
+        "event_type": "status",
+        "session_ref": "locus:agent_session:v2-001",
+        "turn_ref": "locus:turn:v2-001",
+        "workspace_ref": "locus:workspace:locus-contracts"
+      },
+      {
+        "content": "Request one bounded additional cited memory.",
+        "destination_id": "locus:agent_destination:fake-v2",
+        "event_id": "locus:agent_session_event:v2-009",
+        "event_type": "expansion_requested",
+        "session_ref": "locus:agent_session:v2-001",
+        "turn_ref": "locus:turn:v2-001",
+        "workspace_ref": "locus:workspace:locus-contracts"
+      },
+      {
+        "bundle_id": "locus:bundle:memory-v2-expanded",
+        "context_receipt_id": "locus:context_receipt:memory-v2-expanded",
+        "destination_id": "locus:agent_destination:fake-v2",
+        "event_id": "locus:agent_session_event:v2-010",
+        "event_type": "expansion_dispatched",
+        "serialized_hash": "sha256:212398a0ce8feb85e83f325eece53c94e491d721690ba95d24e6eb87f7023325",
+        "session_ref": "locus:agent_session:v2-001",
+        "turn_ref": "locus:turn:v2-001",
+        "workspace_ref": "locus:workspace:locus-contracts"
+      },
+      {
+        "destination_id": "locus:agent_destination:fake-v2",
+        "event_id": "locus:agent_session_event:v2-011",
+        "event_type": "cancelled",
+        "outcome": "cancelled",
+        "session_ref": "locus:agent_session:v2-001",
+        "turn_ref": "locus:turn:v2-001",
+        "workspace_ref": "locus:workspace:locus-contracts"
+      },
+      {
+        "destination_id": "locus:agent_destination:fake-v2",
+        "event_id": "locus:agent_session_event:v2-012",
+        "event_type": "receipt_acknowledged",
+        "outcome": "accepted",
+        "serialized_hash": "sha256:212398a0ce8feb85e83f325eece53c94e491d721690ba95d24e6eb87f7023325",
+        "session_ref": "locus:agent_session:v2-001",
+        "turn_ref": "locus:turn:v2-001",
+        "workspace_ref": "locus:workspace:locus-contracts"
+      },
+      {
+        "content": "locus:agent_proposal:bill-v2",
+        "destination_id": "locus:agent_destination:fake-v2",
+        "event_id": "locus:agent_session_event:v2-013",
+        "event_type": "proposal_acknowledged",
+        "outcome": "rejected",
+        "session_ref": "locus:agent_session:v2-001",
+        "turn_ref": "locus:turn:v2-001",
+        "workspace_ref": "locus:workspace:locus-contracts"
+      }
+    ]
+  },
+  "normalized_result_hash": "sha256:3e717effbb53e269c8ccba3686d0c74664c7891817b8bd7e7150cd2cb74e89ee",
+  "pull_bundle_hash": "sha256:13dae91b94faf54f87c8d21da2b233fff1d549fc02db9179a455666d08301cc8",
+  "push_bundle_hash": "sha256:13dae91b94faf54f87c8d21da2b233fff1d549fc02db9179a455666d08301cc8",
+  "scenario_id": "locus:fixture_scenario:memory-plane-v2"
+}

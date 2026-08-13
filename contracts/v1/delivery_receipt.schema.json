@@ -1,0 +1,57 @@
+{
+  "$id": "https://locus.local/contracts/v1/delivery_receipt.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "acknowledgement": {
+      "enum": [
+        "native_ack",
+        "mcp_ack",
+        "none"
+      ],
+      "title": "Acknowledgement",
+      "type": "string"
+    },
+    "delivery_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Delivery Id",
+      "type": "string"
+    },
+    "final_item_ids": {
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "title": "Final Item Ids",
+      "type": "array"
+    },
+    "final_serialized_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Final Serialized Hash",
+      "type": "string"
+    },
+    "finalized_at": {
+      "format": "date-time",
+      "title": "Finalized At",
+      "type": "string"
+    },
+    "outcome": {
+      "enum": [
+        "successful",
+        "not_sent"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    }
+  },
+  "required": [
+    "delivery_id",
+    "finalized_at",
+    "outcome",
+    "acknowledgement",
+    "final_serialized_hash",
+    "final_item_ids"
+  ],
+  "title": "DeliveryReceipt",
+  "type": "object"
+}

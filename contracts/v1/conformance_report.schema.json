@@ -1,0 +1,75 @@
+{
+  "$defs": {
+    "FixtureCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "passed",
+        "detail"
+      ],
+      "title": "FixtureCheck",
+      "type": "object"
+    }
+  },
+  "$id": "https://locus.local/contracts/v1/conformance_report.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "checks": {
+      "items": {
+        "$ref": "#/$defs/FixtureCheck"
+      },
+      "title": "Checks",
+      "type": "array"
+    },
+    "context_bundle_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Context Bundle Hash",
+      "type": "string"
+    },
+    "contract_version": {
+      "const": "v1",
+      "default": "v1",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "normalized_result": {
+      "additionalProperties": true,
+      "title": "Normalized Result",
+      "type": "object"
+    },
+    "normalized_result_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Normalized Result Hash",
+      "type": "string"
+    },
+    "scenario_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Scenario Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "scenario_id",
+    "checks",
+    "normalized_result_hash",
+    "context_bundle_hash",
+    "normalized_result"
+  ],
+  "title": "ConformanceReport",
+  "type": "object"
+}

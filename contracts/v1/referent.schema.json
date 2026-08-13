@@ -1,0 +1,85 @@
+{
+  "$defs": {
+    "SourceLocator": {
+      "additionalProperties": false,
+      "properties": {
+        "application": {
+          "title": "Application",
+          "type": "string"
+        },
+        "document": {
+          "title": "Document",
+          "type": "string"
+        },
+        "locator": {
+          "title": "Locator",
+          "type": "string"
+        },
+        "occurred_at": {
+          "format": "date-time",
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "source_ref": {
+          "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+          "title": "Source Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_ref",
+        "application",
+        "document",
+        "locator",
+        "occurred_at"
+      ],
+      "title": "SourceLocator",
+      "type": "object"
+    }
+  },
+  "$id": "https://locus.local/contracts/v1/referent.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "evidence_ids": {
+      "items": {
+        "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+        "type": "string"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "locator": {
+      "title": "Locator",
+      "type": "string"
+    },
+    "referent_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Referent Id",
+      "type": "string"
+    },
+    "source": {
+      "$ref": "#/$defs/SourceLocator"
+    },
+    "state": {
+      "enum": [
+        "resolving",
+        "resolved",
+        "ambiguous",
+        "stale",
+        "deleted"
+      ],
+      "title": "State",
+      "type": "string"
+    }
+  },
+  "required": [
+    "referent_id",
+    "source",
+    "locator",
+    "evidence_ids",
+    "state"
+  ],
+  "title": "Referent",
+  "type": "object"
+}

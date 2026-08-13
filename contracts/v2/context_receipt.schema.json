@@ -1,0 +1,169 @@
+{
+  "$defs": {
+    "IncludedItem": {
+      "additionalProperties": false,
+      "properties": {
+        "disclosure_form": {
+          "minLength": 1,
+          "title": "Disclosure Form",
+          "type": "string"
+        },
+        "item_id": {
+          "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+          "title": "Item Id",
+          "type": "string"
+        },
+        "provenance_class": {
+          "enum": [
+            "current_interaction",
+            "durable_memory",
+            "evidence"
+          ],
+          "title": "Provenance Class",
+          "type": "string"
+        }
+      },
+      "required": [
+        "item_id",
+        "provenance_class",
+        "disclosure_form"
+      ],
+      "title": "IncludedItem",
+      "type": "object"
+    }
+  },
+  "$id": "https://locus.local/contracts/v2/context_receipt.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "action_preview": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Action Preview"
+    },
+    "bundle_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Bundle Id",
+      "type": "string"
+    },
+    "compiled_at": {
+      "format": "date-time",
+      "title": "Compiled At",
+      "type": "string"
+    },
+    "context_receipt_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Context Receipt Id",
+      "type": "string"
+    },
+    "contract_version": {
+      "const": "v2",
+      "default": "v2",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "correction_epoch": {
+      "minimum": 0,
+      "title": "Correction Epoch",
+      "type": "integer"
+    },
+    "deletion_epoch": {
+      "minimum": 0,
+      "title": "Deletion Epoch",
+      "type": "integer"
+    },
+    "destination": {
+      "minLength": 1,
+      "title": "Destination",
+      "type": "string"
+    },
+    "expires_at": {
+      "format": "date-time",
+      "title": "Expires At",
+      "type": "string"
+    },
+    "included_items": {
+      "items": {
+        "$ref": "#/$defs/IncludedItem"
+      },
+      "title": "Included Items",
+      "type": "array"
+    },
+    "omissions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Omissions",
+      "type": "array"
+    },
+    "operation": {
+      "enum": [
+        "current_context",
+        "recall"
+      ],
+      "title": "Operation",
+      "type": "string"
+    },
+    "policy_decision_id": {
+      "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+      "title": "Policy Decision Id",
+      "type": "string"
+    },
+    "policy_revision": {
+      "minimum": 1,
+      "title": "Policy Revision",
+      "type": "integer"
+    },
+    "redactions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Redactions",
+      "type": "array"
+    },
+    "serialized_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Serialized Hash",
+      "type": "string"
+    },
+    "workspace_ref": {
+      "anyOf": [
+        {
+          "pattern": "^locus:[a-z_]+:[a-z0-9._-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Workspace Ref"
+    }
+  },
+  "required": [
+    "context_receipt_id",
+    "bundle_id",
+    "compiled_at",
+    "expires_at",
+    "operation",
+    "policy_decision_id",
+    "policy_revision",
+    "correction_epoch",
+    "deletion_epoch",
+    "included_items",
+    "redactions",
+    "omissions",
+    "serialized_hash",
+    "destination"
+  ],
+  "title": "ContextReceipt",
+  "type": "object"
+}
