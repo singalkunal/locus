@@ -130,6 +130,14 @@ class StoredEvidence:
     authority_class: str
 
 
+@dataclass(frozen=True)
+class LatestDeliveryState:
+    """Content-free latest canonical state for one governed delivery."""
+
+    delivery_id: str
+    state: Literal["successful", "indeterminate", "not_sent"]
+
+
 class CanonicalJournalWriter:
     """Exclusive application writer plus model-free lookup facade.
 
@@ -1211,6 +1219,76 @@ class CanonicalJournalWriter:
         if tuple(event.seq for event in events) != expected:
             raise JournalOrderError("canonical journal contains a sequence gap")
         return events
+
+    def latest_delivery_states(
+        self, *, maximum_results: int = 256
+    ) -> tuple[LatestDeliveryState, ...]:
+        """Return bounded, validated delivery ids and latest states only.
+
+        This deliberately exposes neither governance record JSON nor delivery
+        item/destination metadata.  If the canonical inventory cannot be
+        represented completely within the hard result cap, recovery fails
+        closed rather than returning a partial external-copy inventory.
+        """
+
+        if maximum_results < 1 or maximum_results > 256:
+            raise ValueError("delivery state result bound is invalid")
+        total = int(
+            self._connection.execute(
+                "SELECT COUNT(DISTINCT delivery_id) FROM delivery_records"
+            ).fetchone()[0]
+        )
+        if total > maximum_results:
+            raise ValueError("delivery state result bound exceeded")
+        rows = self._connection.execute(
+            """
+            SELECT delivery_id, state_ordinal, event_type, state, record_hash, record_json
+            FROM delivery_records
+            ORDER BY delivery_id, state_ordinal
+            """
+        ).fetchall()
+        histories: dict[str, list[tuple[int, str, str]]] = {}
+        for row in rows:
+            delivery_id = str(row["delivery_id"])
+            if not delivery_id.startswith("locus:delivery:"):
+                raise ValueError("canonical delivery state is invalid")
+            try:
+                record = json.loads(bytes(row["record_json"]))
+            except (json.JSONDecodeError, UnicodeDecodeError, TypeError) as error:
+                raise ValueError("canonical delivery state is invalid") from error
+            state = str(row["state"])
+            if (
+                not isinstance(record, dict)
+                or stable_hash(record) != str(row["record_hash"])
+                or record.get("delivery_id") != delivery_id
+                or record.get("state") != state
+            ):
+                raise ValueError("canonical delivery state is invalid")
+            histories.setdefault(delivery_id, []).append(
+                (int(row["state_ordinal"]), str(row["event_type"]), state)
+            )
+
+        allowed = {"successful", "indeterminate", "not_sent"}
+        result: list[LatestDeliveryState] = []
+        for delivery_id in sorted(histories):
+            history = histories[delivery_id]
+            ordinals = tuple(item[0] for item in history)
+            event_types = tuple(item[1] for item in history)
+            states = tuple(item[2] for item in history)
+            if (
+                ordinals != tuple(range(len(history)))
+                or len(history) not in {1, 2}
+                or any(state not in allowed for state in states)
+                or states[0] != "indeterminate"
+                or event_types[0] != "DeliveryAttempted"
+                or (len(event_types) == 2 and event_types[1] != "DeliveryFinalized")
+                or (len(states) == 2 and states[1] == "indeterminate")
+            ):
+                raise ValueError("canonical delivery state is invalid")
+            result.append(
+                LatestDeliveryState(delivery_id=delivery_id, state=states[-1])
+            )
+        return tuple(result)
 
     def evidence_lookup(
         self,

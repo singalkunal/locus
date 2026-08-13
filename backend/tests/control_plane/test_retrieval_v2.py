@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import json
+import sqlite3
 from dataclasses import replace
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -108,6 +110,43 @@ def test_attempt_is_durable_before_bytes_and_ack_is_exact(tmp_path: Path) -> Non
         assert runtime.governance.delivery_state(prepared.attempt.delivery_id) == "successful"
     finally:
         runtime.close()
+
+
+def test_native_push_is_persisted_as_a_distinct_exact_transport(tmp_path: Path) -> None:
+    runtime = build_runtime(tmp_path / "memory")
+    db_path = runtime.writer.db_path
+    try:
+        principal, compiled = _compile(runtime)
+        pushed = runtime.governance.prepare_delivery(
+            principal,
+            compiled,
+            transport="native_push",
+        )
+        assert pushed.send_allowed
+        assert runtime.governance.delivery_state(pushed.attempt.delivery_id) == "indeterminate"
+        principal, compiled = _compile(runtime)
+        pulled = runtime.governance.prepare_delivery(
+            principal,
+            compiled,
+            transport="native_pull",
+        )
+        assert pulled.send_allowed
+    finally:
+        runtime.close()
+
+    connection = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    try:
+        rows = connection.execute(
+            "SELECT delivery_id, record_json FROM delivery_records WHERE state_ordinal = 0",
+        ).fetchall()
+        transports = {
+            delivery_id: json.loads(raw)["transport"] for delivery_id, raw in rows
+        }
+        assert transports[pushed.attempt.delivery_id] == "native_push"
+        assert transports[pulled.attempt.delivery_id] == "native_pull"
+        assert pushed.attempt.delivery_id != pulled.attempt.delivery_id
+    finally:
+        connection.close()
 
 
 @pytest.mark.parametrize("race", ("policy", "correction", "deletion", "hash"))

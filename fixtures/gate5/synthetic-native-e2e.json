@@ -1,0 +1,54 @@
+{
+  "clock_start": "2026-08-13T00:00:00+00:00",
+  "ingress": {
+    "interaction_id": "locus:interaction:gate5-two-app",
+    "instruction": "Apply the earlier rate-limit pattern to the current synthetic destination.",
+    "checkpoint": {
+      "evidence_id": "locus:evidence:gate5-checkpoint",
+      "observation_id": "locus:observation:gate5-checkpoint",
+      "source_ref": "locus:source:gate5-checkpoint",
+      "source_locator": "synthetic checkpoint window 11",
+      "application_bundle_id": "com.example.allowed",
+      "occurred_at": "2026-08-13T00:00:20+00:00",
+      "content": "ZWxpZ2libGUtdmlzdWFsLWNoZWNrcG9pbnQ=",
+      "content_encoding": "base64",
+      "content_sha256": "sha256:bf15c42dba9070bcbc0f6012044719c24366e2938759bd7d8cf18cdf0e5f98b7",
+      "modality": "visual_checkpoint",
+      "author_origin": "acquisition",
+      "authority_class": "observation",
+      "transformation_chain": ["ambientcore_visual_checkpoint_v1", "native_gate5_v2"]
+    },
+    "referents": [
+      {
+        "evidence_id": "locus:evidence:gate5-referent-a",
+        "observation_id": "locus:observation:gate5-referent-a",
+        "source_ref": "locus:source:gate5-editor",
+        "source_locator": "selected rate-limit helper",
+        "application_bundle_id": "com.example.editor",
+        "occurred_at": "2026-08-13T00:01:00+00:00",
+        "content": "selected rate-limit helper",
+        "content_encoding": "plain_utf8",
+        "content_sha256": "sha256:8c08ef0f2d0dcc1628ea4d8698ff0b7a1bbc142552bcca7a8bce94f3ce1dc73e",
+        "modality": "selected_text",
+        "author_origin": "source",
+        "authority_class": "source_statement",
+        "transformation_chain": ["referent_graph_v1", "native_gate5_v2"]
+      },
+      {
+        "evidence_id": "locus:evidence:gate5-referent-b",
+        "observation_id": "locus:observation:gate5-referent-b",
+        "source_ref": "locus:source:gate5-terminal",
+        "source_locator": "selected rate-limit destination",
+        "application_bundle_id": "com.example.terminal",
+        "occurred_at": "2026-08-13T00:01:01+00:00",
+        "content": "selected rate-limit destination",
+        "content_encoding": "plain_utf8",
+        "content_sha256": "sha256:e21e68ae9c606555f7ddf080aaaa82378cee94af6df7540ee07bf2f5d7a24d57",
+        "modality": "selected_text",
+        "author_origin": "source",
+        "authority_class": "source_statement",
+        "transformation_chain": ["referent_graph_v1", "native_gate5_v2"]
+      }
+    ]
+  }
+}

@@ -23,12 +23,21 @@ ALLOWED_LOCUS_DEPENDENCIES = {
         "locus.contracts",
         "locus.transports",
     },
+    "integration": {
+        "locus.contracts",
+        "locus.data_plane",
+        "locus.control_plane",
+        "locus.context_plane",
+        "locus.transports",
+        "locus.integration",
+    },
     "cli": {
         "locus.contracts",
         "locus.data_plane",
         "locus.control_plane",
         "locus.context_plane",
         "locus.transports",
+        "locus.integration",
         "locus.cli",
     },
 }
@@ -59,3 +68,16 @@ def test_only_one_top_level_source_package() -> None:
     source_root = SOURCE_ROOT.parent
     packages = sorted(path.name for path in source_root.iterdir() if path.is_dir())
     assert packages == ["locus"]
+
+
+def test_lower_planes_and_transports_remain_integration_free() -> None:
+    lower_planes = (
+        "contracts",
+        "data_plane",
+        "control_plane",
+        "context_plane",
+        "transports",
+    )
+    for plane in lower_planes:
+        for path in (SOURCE_ROOT / plane).rglob("*.py"):
+            assert "locus.integration" not in locus_imports(path), path

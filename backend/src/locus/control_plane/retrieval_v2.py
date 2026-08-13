@@ -99,6 +99,19 @@ class PreparedDeliveryV2:
 
 
 @dataclass(frozen=True)
+class ExternalCopyInventoryV2:
+    """Content-free delivery-level recovery classification.
+
+    It intentionally makes no item- or destination-level claim because the
+    canonical recovery seam supplies only delivery ids and states.
+    """
+
+    confirmed_delivery_ids: tuple[str, ...]
+    possible_delivery_ids: tuple[str, ...]
+    not_sent_delivery_ids: tuple[str, ...]
+
+
+@dataclass(frozen=True)
 class _DeliveryOwner:
     principal_id: str
     transport_session_ref: str
@@ -128,6 +141,9 @@ class GovernedRetrievalServiceV2:
         self._attempts: dict[str, DeliveryAttempt] = {}
         self._delivery_owners: dict[str, _DeliveryOwner] = {}
         self._delivery_receipts: dict[str, DeliveryReceipt] = {}
+        self._recovered_delivery_states = {
+            item.delivery_id: item.state for item in writer.latest_delivery_states()
+        }
 
     @property
     def policy(self) -> RetrievalPolicyV2:
@@ -315,7 +331,7 @@ class GovernedRetrievalServiceV2:
         principal: AuthenticatedAgentContextRequest,
         compiled: CompiledContextPortV2,
         *,
-        transport: Literal["native_pull", "cli", "mcp_stdio"],
+        transport: Literal["native_pull", "native_push", "cli", "mcp_stdio"],
     ) -> PreparedDeliveryV2:
         bundle, receipt = compiled.bundle, compiled.receipt
         now: datetime = self._clock()
@@ -352,7 +368,11 @@ class GovernedRetrievalServiceV2:
         self._append_and_refresh(
             event,
             payload,
-            delivery_record={"delivery_id": delivery_id, "state": "indeterminate"},
+            delivery_record={
+                "delivery_id": delivery_id,
+                "state": "indeterminate",
+                "transport": transport,
+            },
         )
         self._attempts[delivery_id] = attempt
         self._delivery_owners[delivery_id] = _DeliveryOwner(
@@ -485,4 +505,35 @@ class GovernedRetrievalServiceV2:
 
     def delivery_state(self, delivery_id: str) -> str:
         final = self._delivery_receipts.get(delivery_id)
-        return final.outcome if final is not None else "indeterminate"
+        if final is not None:
+            return final.outcome
+        attempt = self._attempts.get(delivery_id)
+        if attempt is not None:
+            return "indeterminate"
+        try:
+            return self._recovered_delivery_states[delivery_id]
+        except KeyError as error:
+            raise RetrievalDenied(
+                "delivery_unavailable", "delivery is unavailable"
+            ) from error
+
+    def external_copy_inventory(self) -> ExternalCopyInventoryV2:
+        states = dict(self._recovered_delivery_states)
+        states.update({delivery_id: "indeterminate" for delivery_id in self._attempts})
+        states.update(
+            {
+                delivery_id: receipt.outcome
+                for delivery_id, receipt in self._delivery_receipts.items()
+            }
+        )
+        return ExternalCopyInventoryV2(
+            confirmed_delivery_ids=tuple(
+                sorted(item for item, state in states.items() if state == "successful")
+            ),
+            possible_delivery_ids=tuple(
+                sorted(item for item, state in states.items() if state == "indeterminate")
+            ),
+            not_sent_delivery_ids=tuple(
+                sorted(item for item, state in states.items() if state == "not_sent")
+            ),
+        )
