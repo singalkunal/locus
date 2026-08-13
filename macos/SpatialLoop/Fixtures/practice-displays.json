@@ -1,0 +1,8 @@
+{
+  "fixture": "spatialloop-practice-v1",
+  "note": "Synthetic only — loaded via SpatialLoopCore.SyntheticFixtures, not from disk at runtime.",
+  "displays": [
+    { "id": 1, "name": "Built-in Retina", "scale": 2, "width": 1440, "height": 900 },
+    { "id": 2, "name": "External 1080p", "scale": 1, "width": 1920, "height": 1080, "origin_x": 1440, "origin_y": -180 }
+  ]
+}
